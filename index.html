@@ -4,364 +4,179 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Мой 2027" />
   <meta name="theme-color" content="#fdf8f3" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon.png" />
   <link rel="apple-touch-icon" href="icon.png" />
-  <title>Мой 2027 год ✨</title>
+  <title>Трекер-планер 2027 ✨</title>
   <style>
     :root {
-      --bg: #fdf8f3;
-      --card: #fffcf9;
-      --text: #3e3632;
-      --muted: #8c7e76;
-      --accent: #e09f9b;
-      --sage: #8ab096;
-      --sand: #e6ccb2;
-      --border: #efe5dc;
+      --bg: #fdf8f3; --card: #fffcf9; --text: #3e3632; --muted: #8c7e76;
+      --sage: #8ab096; --coral: #e09f9b; --sand: #e6ccb2; --border: #efe5dc;
       --shadow: 0 8px 24px rgba(120, 95, 80, 0.08);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 95px;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 95px;
     }
     header {
-      padding: 20px 20px 10px;
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      padding: 20px 20px 10px; max-width: 1080px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
-    h1 { margin: 0; font-size: 24px; font-weight: 700; }
+    h1 { margin: 0; font-size: 22px; font-weight: 700; }
     .subtitle { font-size: 13px; color: var(--muted); }
     .btn {
-      background: var(--sage);
-      color: #fff;
-      border: none;
-      padding: 10px 16px;
-      border-radius: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(138, 176, 150, 0.3);
+      background: var(--sage); color: #fff; border: none; padding: 9px 15px;
+      border-radius: 13px; font-weight: 600; cursor: pointer; font-size: 13px;
     }
-    .btn-light {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      box-shadow: none;
-    }
+    .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
     .tabs {
-      max-width: 1080px;
-      margin: 0 auto 16px;
-      padding: 0 20px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
+      max-width: 1080px; margin: 0 auto 14px; padding: 0 20px;
+      display: flex; gap: 8px; overflow-x: auto;
     }
     .tab {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      white-space: nowrap;
-      cursor: pointer;
-      color: var(--muted);
+      background: #fff; border: 1px solid var(--border); padding: 8px 14px;
+      border-radius: 999px; font-size: 13px; white-space: nowrap; cursor: pointer; color: var(--muted);
     }
-    .tab.active {
-      background: var(--text);
-      color: #fff;
-      border-color: var(--text);
-    }
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: grid;
-      gap: 16px;
-    }
+    .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
+    main { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: grid; gap: 16px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: var(--shadow);
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 22px; padding: 18px; box-shadow: var(--shadow);
     }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-    }
-    .stat-num { font-size: 28px; font-weight: 700; margin-top: 4px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
+    .stat-num { font-size: 26px; font-weight: 700; margin-top: 4px; }
 
-    /* Новый календарь по месяцам */
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
+    /* Задачи */
+    .task-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 10px 12px; background: #fff; border: 1px solid var(--border);
+      border-radius: 14px; margin-top: 8px;
     }
-    .cal-nav {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .task-check {
+      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--sage);
+      background: #fff; cursor: pointer; flex-shrink: 0; margin-top: 1px;
+      display: flex; align-items: center; justify-content: center; font-size: 12px;
     }
-    .cal-nav button {
-      background: #fff;
+    .task-check:hover { background: #e8f3eb; }
+    .task-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .pill {
+      background: #f1e9e1; padding: 2px 9px; border-radius: 999px;
+      font-size: 11px; color: var(--text); white-space: nowrap;
+    }
+    .pill.work { background: #e6eef4; color: #3d5a73; }
+    .pill.date { background: #f9e6e2; color: #8c4a3e; }
+    .pill.flex { background: #eaf3ec; color: #3b6347; }
+
+    /* Заметки */
+    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
+    .note-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .note-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+    .link-chip {
+      text-decoration: none; font-size: 12px; padding: 4px 10px;
+      background: #f5efe8; color: var(--text); border-radius: 999px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 5px 11px;
-      cursor: pointer;
-      color: var(--text);
-      font-size: 14px;
     }
-    .cal-month-title {
-      font-weight: 600;
-      font-size: 15px;
-      min-width: 130px;
-      text-align: center;
-    }
-    .weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-    .month-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
+    .link-chip:hover { background: #eae0d5; }
+
+    /* Календарь */
+    .cal-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+    .cal-nav { display: flex; align-items: center; gap: 8px; }
+    .cal-nav button { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 5px 11px; cursor: pointer; }
+    .weekdays, .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .weekdays { text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
     .day-cell {
-      aspect-ratio: 1;
-      min-height: 44px;
-      border-radius: 12px;
-      background: #f5efe8;
-      border: 1px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      position: relative;
-      font-size: 13px;
-      font-weight: 600;
-      transition: transform 0.12s, border-color 0.12s;
+      aspect-ratio: 1; min-height: 42px; border-radius: 12px; background: #f5efe8;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 13px; font-weight: 600;
     }
-    .day-cell:hover { transform: scale(1.04); border-color: var(--sage); }
     .day-cell.empty { background: transparent; cursor: default; }
-    .day-cell.empty:hover { transform: none; border-color: transparent; }
     .day-cell.today { border: 2px solid var(--text); }
     .day-cell.m1 { background: #e8a598; color: #fff; }
-    .day-cell.m2 { background: #f2c6a0; color: #3e3632; }
-    .day-cell.m3 { background: #f5df98; color: #3e3632; }
+    .day-cell.m2 { background: #f2c6a0; }
+    .day-cell.m3 { background: #f5df98; }
     .day-cell.m4 { background: #b7d7c0; color: #2b4232; }
     .day-cell.m5 { background: #7aa888; color: #fff; }
-    .day-dots {
-      display: flex;
-      gap: 3px;
-      margin-top: 3px;
-    }
-    .dot-cal {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: #5c4b43;
-    }
+    .day-dots { display: flex; gap: 3px; margin-top: 3px; }
+    .dot-cal { width: 5px; height: 5px; border-radius: 50%; background: #5c4b43; }
     .day-cell.m1 .dot-cal, .day-cell.m5 .dot-cal { background: #fff; }
-    .dot-entry {
-      width: 5px; height: 5px;
-      border-radius: 50%;
-      background: #e07a5f;
-    }
+    .dot-entry { width: 5px; height: 5px; border-radius: 50%; background: #e07a5f; }
 
-    .shelf {
-      display: flex;
-      gap: 6px;
-      align-items: flex-end;
-      min-height: 110px;
-      padding: 12px;
-      background: #f6efe8;
-      border-radius: 14px;
-      overflow-x: auto;
-    }
-    .book-spine {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      padding: 10px 6px;
-      border-radius: 6px;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 600;
-      min-height: 85px;
-      max-height: 115px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      box-shadow: 2px 0 6px rgba(0,0,0,0.08);
-    }
-    .badge-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 10px;
-    }
-    .badge-item {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      background: #fff;
-      opacity: 0.55;
-    }
-    .badge-item.unlocked { opacity: 1; border-color: var(--sage); background: #f4faf5; }
-    .list-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 14px;
-      gap: 8px;
-    }
-    .list-row:last-child { border-bottom: none; }
-    .pill {
-      background: #f1e9e1;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      color: var(--text);
-      white-space: nowrap;
-    }
-    /* Модальные окна */
+    /* Модалки */
     .modal-bg {
-      position: fixed; inset: 0;
-      background: rgba(62, 54, 50, 0.35);
-      display: none; align-items: center; justify-content: center;
-      padding: 16px; z-index: 100;
+      position: fixed; inset: 0; background: rgba(62,54,50,0.35);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      background: #fffcf9;
-      border-radius: 22px;
-      padding: 20px;
-      width: 100%; max-width: 440px;
-      max-height: 85vh;
-      overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      background: #fffcf9; border-radius: 22px; padding: 20px; width: 100%;
+      max-width: 440px; max-height: 85vh; overflow-y: auto;
     }
     .modal label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .modal input, .modal select {
-      width: 100%; padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px; margin-top: 4px;
-      font-size: 14px; background: #fff;
+    .modal input, .modal select, .modal textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border);
+      border-radius: 12px; margin-top: 4px; font-size: 14px; font-family: inherit; background: #fff;
     }
-    .mood-picker {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-top: 8px;
-    }
-    .mood-btn {
-      padding: 10px 4px;
-      border-radius: 12px;
-      border: 2px solid transparent;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 14px;
-    }
+    .mood-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .mood-btn { padding: 10px 4px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; }
     .mood-btn.m1 { background: #e8a598; color: #fff; }
-    .mood-btn.m2 { background: #f2c6a0; color: #3e3632; }
-    .mood-btn.m3 { background: #f5df98; color: #3e3632; }
-    .mood-btn.m4 { background: #b7d7c0; color: #2b4232; }
+    .mood-btn.m2 { background: #f2c6a0; }
+    .mood-btn.m3 { background: #f5df98; }
+    .mood-btn.m4 { background: #b7d7c0; }
     .mood-btn.m5 { background: #7aa888; color: #fff; }
-    .day-section-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-top: 14px;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
-    .day-event-card {
-      background: #f5efe8;
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 13px;
-      margin-bottom: 6px;
-    }
-    /* Красная панда */
-    #pandaWrap {
-      position: fixed; bottom: 12px; left: 20px;
-      z-index: 90; transition: left 3s linear;
-      cursor: pointer; user-select: none;
-    }
-    #pandaSprite { font-size: 42px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.15)); }
+    .list-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14px; gap: 8px; }
+
+    /* Панда */
+    #pandaWrap { position: fixed; bottom: 12px; left: 20px; z-index: 90; transition: left 3s linear; cursor: pointer; }
+    #pandaSprite { font-size: 40px; }
     #pandaBubble {
-      position: absolute; bottom: 52px; left: 0;
-      width: 220px; background: #fff;
-      border: 1px solid var(--border); border-radius: 16px;
-      padding: 10px 12px; font-size: 12px;
+      position: absolute; bottom: 50px; left: 0; width: 220px; background: #fff;
+      border: 1px solid var(--border); border-radius: 16px; padding: 10px; font-size: 12px;
       box-shadow: var(--shadow); display: none;
     }
     #pandaBubble.open { display: block; }
-    .panda-btns { display: flex; gap: 6px; margin-top: 8px; }
-    .panda-btns button {
-      flex: 1; font-size: 11px; padding: 5px;
-      border-radius: 8px; border: 1px solid var(--border);
-      background: #fdf8f3; cursor: pointer;
-    }
   </style>
 </head>
 <body>
 
 <header>
   <div>
-    <h1>Мой 2027 год ✨</h1>
-    <div class="subtitle" id="syncStatus">Загрузка данных из Google Таблицы...</div>
+    <h1>Трекер-планер 2027 ✨</h1>
+    <div class="subtitle" id="syncStatus">Загрузка...</div>
   </div>
   <div style="display:flex; gap:8px;">
-    <button class="btn btn-light" onclick="loadData()">↻ Обновить</button>
-    <button class="btn" onclick="openModal()">+ Добавить</button>
+    <button class="btn btn-light" onclick="loadData()">↻</button>
+    <button class="btn btn-light" onclick="openModal('Заметки')">+ Заметка</button>
+    <button class="btn" onclick="openModal('Задачи')">+ Задача</button>
   </div>
 </header>
 
 <div class="tabs" id="tabs"></div>
 <main id="app"></main>
 
-<!-- Модалка добавления записи -->
-<div class="modal-bg" id="modalBg">
+<!-- Модалка добавления -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
   <div class="modal">
     <h3 style="margin:0 0 8px;">Новая запись</h3>
-    <label>Категория</label>
+    <label>Раздел</label>
     <select id="mCat" onchange="renderModalFields()">
+      <option value="Задачи">Задача</option>
+      <option value="Заметки">Рабочая заметка (со ссылками)</option>
       <option value="Проекты">Проекты</option>
+      <option value="Достижения">Достижения</option>
       <option value="Книги">Книги</option>
       <option value="Учёба">Учёба</option>
       <option value="Мероприятия">Мероприятия</option>
-      <option value="Достижения">Достижения</option>
       <option value="Оценка_дня">Оценка дня</option>
       <option value="Фильмы_сериалы">Фильмы / сериалы</option>
       <option value="Готовка">Готовка</option>
       <option value="Творчество">Творчество</option>
       <option value="Песни">Песни</option>
     </select>
-    <label>Дата</label>
-    <input type="date" id="mDate" />
     <div id="mFields"></div>
     <div style="display:flex; gap:8px; margin-top:16px;">
       <button class="btn btn-light" style="flex:1;" onclick="closeModal()">Отмена</button>
@@ -370,14 +185,14 @@
   </div>
 </div>
 
-<!-- Модалка выбранного дня -->
+<!-- Модалка дня -->
 <div class="modal-bg" id="dayModalBg" onclick="if(event.target===this) closeDayModal()">
   <div class="modal">
     <div style="display:flex; justify-content:space-between; align-items:center;">
       <h3 style="margin:0;" id="dayModalTitle">День</h3>
       <button class="btn btn-light" style="padding:4px 10px;" onclick="closeDayModal()">✕</button>
     </div>
-    <div class="day-section-title">Оценка дня</div>
+    <div class="subtitle" style="margin-top:10px;">Оценка дня</div>
     <div class="mood-picker">
       <button class="mood-btn m1" onclick="saveQuickMood(1)">1</button>
       <button class="mood-btn m2" onclick="saveQuickMood(2)">2</button>
@@ -385,38 +200,24 @@
       <button class="mood-btn m4" onclick="saveQuickMood(4)">4</button>
       <button class="mood-btn m5" onclick="saveQuickMood(5)">5</button>
     </div>
-    <input id="dayMoodNote" placeholder="Короткая заметка дня (необязательно)" style="margin-top:8px;" />
-    <div id="dayEventsList"></div>
-    <div id="dayEntriesList"></div>
+    <input id="dayMoodNote" placeholder="Короткая заметка дня" style="margin-top:8px;" />
+    <div id="dayContent" style="margin-top:12px;"></div>
   </div>
 </div>
 
-<!-- Красная панда -->
-<div id="pandaWrap" onclick="togglePanda(event)">
+<div id="pandaWrap" onclick="document.getElementById('pandaBubble').classList.toggle('open')">
   <div id="pandaBubble" onclick="event.stopPropagation()">
-    <div id="pandaText">Привет! Я твоя красная панда 🌿</div>
-    <div class="panda-btns">
-      <button onclick="petPanda('Мрр, спасибо за ласку! 💕')">Гладить</button>
-      <button onclick="petPanda('Хрум-хрум, вкусный бамбук! 🎋')">Бамбук</button>
-      <button onclick="petPanda('Ура, играем! ✨')">Играть</button>
-    </div>
+    <div id="pandaText">Всё под контролем! 🌿</div>
   </div>
   <div id="pandaSprite">🦊</div>
 </div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbwvzzaDXdQOLvkK__yGQz8guScQC1UrL8UeACqh9mncrcBQJrFrKQGRQJcS0s_mFfBnVg/exec';
+const TABS = ['Планер', 'Заметки', 'Календарь', 'Проекты', 'Достижения', 'Книги', 'Учёба', 'Песни', 'Ещё'];
+const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 
-const TABS = [
-  'Обзор', 'Проекты', 'Книги', 'Учёба', 'Мероприятия',
-  'Достижения', 'Фильмы_сериалы', 'Готовка', 'Творчество', 'Песни', 'Награды'
-];
-const MONTHS_RU = [
-  'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
-  'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
-];
-
-let activeTab = 'Обзор';
+let activeTab = 'Планер';
 let db = {};
 let calEvents = [];
 let viewYear = new Date().getFullYear();
@@ -425,12 +226,7 @@ let selectedDayStr = '';
 
 function getToday() {
   const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-function formatDateRu(ds) {
-  const [y, m, d] = ds.split('-');
-  return `${Number(d)} ${MONTHS_RU[Number(m) - 1]} ${y}`;
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 }
 
 async function loadData() {
@@ -441,260 +237,261 @@ async function loadData() {
     if (json.ok) {
       db = json.data || {};
       calEvents = json.calendarEvents || [];
-      document.getElementById('syncStatus').textContent =
-        'Синхронизировано · событий из Google Календаря: ' + calEvents.length;
+      document.getElementById('syncStatus').textContent = `Синхронизировано · Google Календарь: ${calEvents.length}`;
       render();
     }
   } catch (e) {
-    document.getElementById('syncStatus').textContent = 'Ошибка соединения — проверь доступ веб-приложения';
+    document.getElementById('syncStatus').textContent = 'Ошибка соединения';
   }
 }
 
 function renderTabs() {
-  const el = document.getElementById('tabs');
-  el.innerHTML = TABS.map(t =>
-    `<button class="tab ${activeTab === t ? 'active' : ''}" onclick="setTab('${t}')">${t.replace('_', ' ')}</button>`
+  document.getElementById('tabs').innerHTML = TABS.map(t =>
+    `<button class="tab ${activeTab===t?'active':''}" onclick="activeTab='${t}';render()">${t}</button>`
   ).join('');
 }
-function setTab(t) { activeTab = t; render(); }
 
-function count(sheet) { return (db[sheet] || []).length; }
-
-function getTopSong() {
-  const songs = db['Песни'] || [];
-  if (!songs.length) return null;
-  const freq = {};
-  songs.forEach(s => {
-    const key = `${s['Название'] || 'Без названия'} — ${s['Исполнитель'] || ''}`.trim();
-    freq[key] = (freq[key] || 0) + 1;
+function getActiveTasks() {
+  const tasks = (db['Задачи'] || []).filter(t => t['Статус'] !== 'Выполнено');
+  // Сначала задачи БЕЗ даты (гибкие), потом с датой по возрастанию
+  return tasks.sort((a, b) => {
+    const da = a['Срок'] || '';
+    const db_ = b['Срок'] || '';
+    if (!da && db_) return -1;
+    if (da && !db_) return 1;
+    return da.localeCompare(db_);
   });
-  return Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
 }
 
-function changeMonth(delta) {
-  viewMonth += delta;
-  if (viewMonth < 0) { viewMonth = 11; viewYear--; }
-  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+function getDoneTasksCount() {
+  return (db['Задачи'] || []).filter(t => t['Статус'] === 'Выполнено').length;
+}
+
+async function completeTask(id) {
+  // Сразу убираем из интерфейса, чтобы не мозолила глаза
+  db['Задачи'] = (db['Задачи'] || []).map(t =>
+    String(t['ID']) === String(id) ? { ...t, 'Статус': 'Выполнено' } : t
+  );
   render();
+  petPanda('Минус одна задача! В копилку года ✨');
+  await fetch(API_URL, {
+    method: 'POST', mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify({ action: 'completeTask', id })
+  });
 }
 
-function buildMonthCalendar() {
+function renderTasksBlock() {
+  const list = getActiveTasks();
+  if (!list.length) return `<div class="subtitle" style="margin-top:8px;">Активных задач нет — можно выдохнуть! 🌿</div>`;
+  return list.map(t => `
+    <div class="task-item">
+      <div class="task-check" onclick="completeTask('${t['ID']}')" title="Вычеркнуть"></div>
+      <div style="flex:1;">
+        <div style="font-size:14px; font-weight:500;">${t['Задача']}</div>
+        <div class="task-meta">
+          <span class="pill ${t['Сфера']==='Работа'?'work':''}">${t['Сфера']||'Личное'}</span>
+          ${t['Срок'] ? `<span class="pill date">📅 ${t['Срок']}</span>` : `<span class="pill flex">без срока</span>`}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderNotesBlock(limit) {
+  let rows = (db['Заметки'] || []).slice().reverse();
+  if (limit) rows = rows.slice(0, limit);
+  if (!rows.length) return `<div class="subtitle" style="margin-top:8px;">Пока нет заметок со ссылками.</div>`;
+  return `<div class="notes-grid">` + rows.map(n => {
+    const links = [n['Ссылка_1'], n['Ссылка_2']].filter(Boolean).map((url, idx) => {
+      const label = url.includes('docs.google.com') ? '📄 Google Документ'
+        : url.includes('drive.google.com') ? '📁 Google Диск'
+        : `🔗 Ссылка ${idx + 1}`;
+      return `<a class="link-chip" href="${url}" target="_blank">${label}</a>`;
+    }).join('');
+    return `
+      <div class="note-card">
+        <div style="display:flex; justify-content:space-between; gap:6px;">
+          <b style="font-size:14px;">${n['Заголовок']}</b>
+          ${n['Тег'] ? `<span class="pill work">${n['Тег']}</span>` : ''}
+        </div>
+        ${n['Текст'] ? `<div style="font-size:13px; color:var(--muted); white-space:pre-line;">${n['Текст']}</div>` : ''}
+        ${links ? `<div class="note-links">${links}</div>` : ''}
+      </div>`;
+  }).join('') + `</div>`;
+}
+
+function renderPlanner() {
+  return `
+    <div class="stats-grid">
+      <div class="card"><div class="subtitle">Выполнено задач</div><div class="stat-num">${getDoneTasksCount()}</div></div>
+      <div class="card"><div class="subtitle">В работе сейчас</div><div class="stat-num">${getActiveTasks().length}</div></div>
+      <div class="card"><div class="subtitle">Достижения</div><div class="stat-num">${(db['Достижения']||[]).length}</div></div>
+      <div class="card"><div class="subtitle">Книги / Учёба</div><div class="stat-num">${(db['Книги']||[]).length} / ${(db['Учёба']||[]).length}</div></div>
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Мои задачи (гибкие сверху)</strong>
+        <button class="btn" style="padding:5px 11px; font-size:12px;" onclick="openModal('Задачи')">+ Задача</button>
+      </div>
+      ${renderTasksBlock()}
+    </div>
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>Последние рабочие заметки</strong>
+        <button class="btn btn-light" style="padding:5px 11px; font-size:12px;" onclick="activeTab='Заметки';render()">Все заметки</button>
+      </div>
+      ${renderNotesBlock(4)}
+    </div>
+  `;
+}
+
+function renderCalendar() {
   const moodMap = {};
   (db['Оценка_дня'] || []).forEach(m => { moodMap[m['Дата']] = m['Оценка']; });
   const eventDates = new Set(calEvents.map(e => e.date));
   const entryDates = new Set();
-  Object.entries(db).forEach(([sheet, rows]) => {
-    if (sheet === 'Оценка_дня') return;
-    (rows || []).forEach(r => { if (r['Дата']) entryDates.add(r['Дата']); });
+  Object.entries(db).forEach(([s, rows]) => {
+    if (s === 'Оценка_дня') return;
+    (rows || []).forEach(r => { if (r['Дата'] || r['Срок']) entryDates.add(r['Дата'] || r['Срок']); });
   });
 
-  const firstDay = new Date(viewYear, viewMonth, 1);
-  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
-  let startWeekday = firstDay.getDay() - 1; // Пн = 0
-  if (startWeekday < 0) startWeekday = 6;
-  const todayStr = getToday();
+  const first = new Date(viewYear, viewMonth, 1);
+  const days = new Date(viewYear, viewMonth + 1, 0).getDate();
+  let start = first.getDay() - 1; if (start < 0) start = 6;
+  const today = getToday();
 
   let cells = '';
-  for (let i = 0; i < startWeekday; i++) {
-    cells += `<div class="day-cell empty"></div>`;
+  for (let i = 0; i < start; i++) cells += `<div class="day-cell empty"></div>`;
+  for (let d = 1; d <= days; d++) {
+    const ds = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const m = moodMap[ds] ? `m${moodMap[ds]}` : '';
+    cells += `<div class="day-cell ${m} ${ds===today?'today':''}" onclick="openDayModal('${ds}')">
+      <span>${d}</span>
+      <div class="day-dots">
+        ${eventDates.has(ds)?'<span class="dot-cal"></span>':''}
+        ${entryDates.has(ds)?'<span class="dot-entry"></span>':''}
+      </div>
+    </div>`;
   }
-  for (let day = 1; day <= daysInMonth; day++) {
-    const ds = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-    const mood = moodMap[ds] ? `m${moodMap[ds]}` : '';
-    const isToday = ds === todayStr ? 'today' : '';
-    const hasCal = eventDates.has(ds);
-    const hasEnt = entryDates.has(ds);
-    cells += `
-      <div class="day-cell ${mood} ${isToday}" onclick="openDayModal('${ds}')">
-        <span>${day}</span>
-        <div class="day-dots">
-          ${hasCal ? '<span class="dot-cal" title="Событие из календаря"></span>' : ''}
-          ${hasEnt ? '<span class="dot-entry" title="Твои записи"></span>' : ''}
-        </div>
-      </div>`;
-  }
-
   return `
     <div class="card">
       <div class="cal-header">
-        <div>
-          <strong>Календарь</strong>
-          <div class="subtitle">Нажми на любой день · тёмная точка — Google Календарь, оранжевая — твоя запись</div>
-        </div>
+        <strong>Календарь</strong>
         <div class="cal-nav">
-          <button onclick="changeMonth(-1)">‹</button>
-          <span class="cal-month-title">${MONTHS_RU[viewMonth]} ${viewYear}</span>
-          <button onclick="changeMonth(1)">›</button>
+          <button onclick="viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}render()">‹</button>
+          <b>${MONTHS_RU[viewMonth]} ${viewYear}</b>
+          <button onclick="viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}render()">›</button>
         </div>
       </div>
-      <div class="weekdays">
-        <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
-      </div>
+      <div class="weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
       <div class="month-grid">${cells}</div>
-    </div>
-  `;
+    </div>`;
 }
 
 function openDayModal(ds) {
   selectedDayStr = ds;
-  document.getElementById('dayModalTitle').textContent = formatDateRu(ds);
-  const existingMood = (db['Оценка_дня'] || []).filter(m => m['Дата'] === ds).slice(-1)[0];
-  document.getElementById('dayMoodNote').value = existingMood ? (existingMood['Заметка'] || '') : '';
-
+  document.getElementById('dayModalTitle').textContent = ds;
   const evs = calEvents.filter(e => e.date === ds);
-  document.getElementById('dayEventsList').innerHTML =
-    `<div class="day-section-title">Google Календарь (${evs.length})</div>` +
-    (evs.length
-      ? evs.map(e => `<div class="day-event-card">📅 <b>${e.title}</b> <span class="subtitle">(${e.calendar})</span></div>`).join('')
-      : `<div class="subtitle">Нет событий в календаре</div>`);
-
-  const entries = [];
-  Object.entries(db).forEach(([sheet, rows]) => {
-    if (sheet === 'Оценка_дня') return;
-    (rows || []).forEach(r => {
-      if (r['Дата'] === ds) {
-        const vals = Object.values(r).filter(Boolean);
-        entries.push({ sheet, text: vals.slice(1).join(' · ') || vals[0] });
-      }
-    });
-  });
-  document.getElementById('dayEntriesList').innerHTML =
-    `<div class="day-section-title">Твои записи за день (${entries.length})</div>` +
-    (entries.length
-      ? entries.map(e => `<div class="day-event-card">✨ <b>${e.sheet.replace('_', ' ')}:</b> ${e.text}</div>`).join('')
-      : `<div class="subtitle">Пока нет записей за этот день</div>`);
-
+  document.getElementById('dayContent').innerHTML =
+    (evs.length ? evs.map(e => `<div class="list-row"><span>📅 ${e.title}</span><span class="pill">${e.calendar}</span></div>`).join('')
+    : '<div class="subtitle">Событий в Google Календаре нет</div>');
   document.getElementById('dayModalBg').classList.add('open');
 }
-function closeDayModal() {
-  document.getElementById('dayModalBg').classList.remove('open');
-}
+function closeDayModal() { document.getElementById('dayModalBg').classList.remove('open'); }
 async function saveQuickMood(score) {
   const note = document.getElementById('dayMoodNote').value.trim();
-  const row = [selectedDayStr, score, note];
   closeDayModal();
-  document.getElementById('syncStatus').textContent = 'Сохранение оценки дня...';
-  await fetch(API_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ sheet: 'Оценка_дня', row })
-  });
-  petPanda(`Оценка ${score}/5 записана! 🎨`);
-  setTimeout(loadData, 1200);
+  await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'text/plain'},
+    body: JSON.stringify({ sheet: 'Оценка_дня', row: [selectedDayStr, score, note] }) });
+  setTimeout(loadData, 1000);
 }
 
-function renderOverview() {
-  const topSong = getTopSong();
-  const books = db['Книги'] || [];
-  const colors = ['#8ab096', '#d8a48f', '#8e9aaf', '#c9ada7', '#b5838d', '#9a8c98'];
-  const shelf = books.length
-    ? books.map((b, i) => `<div class="book-spine" style="background:${colors[i % colors.length]}" title="${b['Название']} — ${b['Автор']}">${b['Название']}</div>`).join('')
-    : '<span style="color:#8c7e76;font-size:13px;">Полка пока пуста — добавь первую книгу!</span>';
-
-  return `
-    <div class="stats-grid">
-      <div class="card"><div class="subtitle">Проекты</div><div class="stat-num">${count('Проекты')}</div></div>
-      <div class="card"><div class="subtitle">Книги</div><div class="stat-num">${count('Книги')}</div></div>
-      <div class="card"><div class="subtitle">Учёба</div><div class="stat-num">${count('Учёба')}</div></div>
-      <div class="card"><div class="subtitle">Достижения</div><div class="stat-num">${count('Достижения')}</div></div>
-    </div>
-    ${buildMonthCalendar()}
-    <div class="card">
-      <strong>Книжная полка (${books.length})</strong>
-      <div class="shelf" style="margin-top:10px;">${shelf}</div>
-    </div>
-    <div class="card">
-      <strong>Песня года (мини-Wrapped)</strong>
-      <div style="margin-top:6px; font-size:15px;">
-        ${topSong ? `🎵 <b>${topSong[0]}</b> — записана ${topSong[1]} раз(а)` : 'Пока нет записей о песнях'}
-      </div>
-    </div>
-  `;
-}
-
-function renderBadges() {
-  const badges = [
-    { name: 'Первая книга', ok: count('Книги') >= 1, desc: 'Добавлена 1 книга' },
-    { name: 'Книжный червь', ok: count('Книги') >= 5, desc: 'Прочитано 5 книг' },
-    { name: 'Грантовая фея', ok: count('Проекты') >= 1, desc: 'Добавлен 1 проект' },
-    { name: 'Вечный студент', ok: count('Учёба') >= 3, desc: '3 обучения' },
-    { name: 'Шеф-повар', ok: count('Готовка') >= 5, desc: '5 блюд в копилке' },
-    { name: 'Творческая душа', ok: count('Творчество') >= 3, desc: '3 творческих проекта' },
-    { name: 'Меломан года', ok: count('Песни') >= 5, desc: '5 любимых песен' },
-    { name: 'Победительница', ok: count('Достижения') >= 1, desc: 'Первое достижение' }
-  ];
-  return `<div class="card"><strong>Твои автоматические награды</strong><div class="badge-list" style="margin-top:12px;">
-    ${badges.map(b => `<div class="badge-item ${b.ok ? 'unlocked' : ''}"><div><b>${b.ok ? '🏆' : '🔒'} ${b.name}</b></div><div class="subtitle">${b.desc}</div></div>`).join('')}
-  </div></div>`;
-}
-
-function renderTable(sheet) {
+function renderList(sheet) {
   const rows = db[sheet] || [];
-  if (!rows.length) return `<div class="card"><span class="subtitle">Пока нет записей в категории «${sheet.replace('_', ' ')}».</span></div>`;
-  return `<div class="card"><strong>${sheet.replace('_', ' ')} (${rows.length})</strong><div style="margin-top:10px;">
-    ${rows.slice().reverse().map(r => {
+  return `<div class="card"><strong>${sheet} (${rows.length})</strong>
+    ${rows.length ? rows.slice().reverse().map(r => {
       const vals = Object.values(r).filter(Boolean);
-      return `<div class="list-row"><span>${vals[1] || vals[0]}</span><span class="pill">${vals[0] || ''}</span></div>`;
-    }).join('')}
-  </div></div>`;
+      return `<div class="list-row"><span>${vals[1]||vals[0]}</span><span class="pill">${vals[0]||''}</span></div>`;
+    }).join('') : '<div class="subtitle" style="margin-top:8px;">Пока пусто</div>'}
+  </div>`;
 }
 
 function render() {
   renderTabs();
   const app = document.getElementById('app');
-  if (activeTab === 'Обзор') app.innerHTML = renderOverview();
-  else if (activeTab === 'Награды') app.innerHTML = renderBadges();
-  else app.innerHTML = renderTable(activeTab);
+  if (activeTab === 'Планер') app.innerHTML = renderPlanner();
+  else if (activeTab === 'Заметки') app.innerHTML = `<div class="card"><strong>Рабочие заметки и ссылки</strong>${renderNotesBlock()}</div>`;
+  else if (activeTab === 'Календарь') app.innerHTML = renderCalendar();
+  else if (activeTab === 'Ещё') app.innerHTML = renderList('Мероприятия') + renderList('Фильмы_сериалы') + renderList('Готовка') + renderList('Творчество');
+  else app.innerHTML = renderList(activeTab);
 }
 
-// Модалка добавления
-function openModal() {
-  document.getElementById('mDate').value = getToday();
+function openModal(preset) {
+  if (preset) document.getElementById('mCat').value = preset;
   renderModalFields();
   document.getElementById('modalBg').classList.add('open');
 }
 function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+
 function renderModalFields() {
   const c = document.getElementById('mCat').value;
   const el = document.getElementById('mFields');
-  if (c === 'Оценка_дня') {
-    el.innerHTML = `<label>Оценка (1–5)</label><select id="f1"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select><label>Заметка</label><input id="f2" placeholder="Что было классного?" />`;
+  if (c === 'Задачи') {
+    el.innerHTML = `
+      <label>Что нужно сделать?</label><input id="f1" placeholder="Например: Доделать отчёт" />
+      <label>Сфера</label><select id="f2"><option>Работа</option><option>Личное</option></select>
+      <label>Срок (оставь пустым, если без даты)</label><input type="date" id="f3" />`;
+  } else if (c === 'Заметки') {
+    el.innerHTML = `
+      <label>Заголовок</label><input id="f1" placeholder="Например: Заявка ПРООН" />
+      <label>Тег</label><input id="f2" placeholder="ДТКР / Гранты / Сайт" />
+      <label>Текст заметки</label><textarea id="f3" rows="3" placeholder="Важные детали..."></textarea>
+      <label>Ссылка на Google Диск / документ / сайт</label><input id="f4" placeholder="https://..." />
+      <label>Ещё одна ссылка (необязательно)</label><input id="f5" placeholder="https://..." />`;
   } else {
-    el.innerHTML = `<label>Название / суть</label><input id="f1" placeholder="Например: Перси Джексон" /><label>Деталь (автор / статус / исполнитель)</label><input id="f2" placeholder="Необязательно" />`;
+    el.innerHTML = `
+      <label>Дата</label><input type="date" id="fDate" value="${getToday()}" />
+      <label>Название</label><input id="f1" />
+      <label>Деталь (автор / статус / исполнитель)</label><input id="f2" />`;
   }
 }
+
 async function saveEntry() {
   const sheet = document.getElementById('mCat').value;
-  const date = document.getElementById('mDate').value;
-  const f1 = document.getElementById('f1').value.trim();
-  const f2 = document.getElementById('f2').value.trim();
-  if (!f1) return;
-  const row = sheet === 'Оценка_дня' ? [date, Number(f1), f2] : [date, f1, f2];
+  const id = Date.now().toString();
+  const today = getToday();
+  let row = [];
+
+  if (sheet === 'Задачи') {
+    const text = document.getElementById('f1').value.trim();
+    if (!text) return;
+    row = [id, today, document.getElementById('f3').value, text, document.getElementById('f2').value, 'Активно', ''];
+  } else if (sheet === 'Заметки') {
+    const title = document.getElementById('f1').value.trim();
+    if (!title) return;
+    row = [id, today, title, document.getElementById('f2').value.trim(), document.getElementById('f3').value.trim(),
+           document.getElementById('f4').value.trim(), document.getElementById('f5').value.trim()];
+  } else {
+    const f1 = document.getElementById('f1').value.trim();
+    if (!f1) return;
+    row = [document.getElementById('fDate').value, f1, document.getElementById('f2').value.trim()];
+  }
+
   closeModal();
-  document.getElementById('syncStatus').textContent = 'Сохранение в таблицу...';
-  await fetch(API_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ sheet, row })
-  });
-  petPanda('Ура! Запись сохранена в таблицу! ✨');
-  setTimeout(loadData, 1200);
+  await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'text/plain'},
+    body: JSON.stringify({ sheet, row }) });
+  petPanda('Сохранено! ✨');
+  setTimeout(loadData, 1000);
 }
 
-// Красная панда
-function togglePanda(e) {
-  document.getElementById('pandaBubble').classList.toggle('open');
-}
 function petPanda(msg) {
   document.getElementById('pandaText').textContent = msg;
   document.getElementById('pandaBubble').classList.add('open');
 }
 setInterval(() => {
   const p = document.getElementById('pandaWrap');
-  const maxX = Math.max(40, window.innerWidth - 100);
-  p.style.left = (20 + Math.random() * maxX) + 'px';
+  p.style.left = (20 + Math.random() * Math.max(40, window.innerWidth - 100)) + 'px';
 }, 5000);
 
 loadData();
