@@ -43,6 +43,7 @@ h1,h2{color:var(--plum)}
 .year button{aspect-ratio:1;border:0;border-radius:4px;padding:0;background:#f1e2e6}
 .year button:disabled{opacity:.45}
 .year .now{outline:2px solid var(--plum)}
+dialog{max-height:90vh}.row small{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -50,8 +51,8 @@ h1,h2{color:var(--plum)}
 <main id="app">Завантаження…</main>
 <dialog id="dlg"></dialog>
 <script>
-const API='https://script.google.com/macros/s/AKfycbxv3qb6Hkay_2MISupt0j2irohRvQUhnDU9jUpEsNr0IIxEsXYryCa8RnZqYaHLEtXneQ/exec';
-const TABS=['Сьогодні','Задачі','Проєкти','Нотатки','Календар','Мій рік','Особисте'];
+const API='ВСТАВТЕ_СЮДИ_НОВУ_АДРЕСУ';
+const TABS=['Сьогодні','Задачі','Проєкти','Гранти','Нотатки','Календар','Мій рік','Особисте'];
 const STAGES=['Ідея','Готуємо','Подано','Схвалено','Відмова','Звітування','Завершено'];
 // поле: [колонка, підпис, тип або варіанти]
 const F={
@@ -69,7 +70,7 @@ const F={
 'Песни':[['Название','Назва'],['Исполнитель','Виконавець'],['Заметка','Нотатка']]};
 const NAMES={'Книги':'Книги','Учёба':'Навчання','Мероприятия':'Заходи','Достижения':'Досягнення','Оценка_дня':'Оцінки днів','Фильмы_сериалы':'Фільми й серіали','Готовка':'Готування','Творчество':'Творчість','Песни':'Пісні'};
 const UA={'Работа':'Робота','Личное':'Особисте','Активно':'Активна','Выполнено':'Виконана'};
-let tracker='Настрій',db={},events=[],tab=TABS[0],other='Книги',month=new Date(),picked;
+let plan={months:[],rows:[]},grant='Усі',pm,tracker='Настрій',db={},events=[],tab=TABS[0],other='Книги',month=new Date(),picked;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const iso=d=>d.toLocaleDateString('sv');
@@ -108,6 +109,34 @@ function hero(all,now){
   return `<div class="hero"><div><h2>${h<12?'Доброго ранку':h<18?'Добрий день':'Добрий вечір'} 🌸</h2>${new Date().toLocaleDateString('uk',{weekday:'long',day:'numeric',month:'long'})}<br>Виконано ${done} з ${due.length} на сьогодні</div><div class="ring" style="background:conic-gradient(#ffd3e2 ${p}%,#ffffff33 0)"><b>${p}%</b></div></div>
   <div class="chips">${trackers().map((t,i)=>`<button class="${value(t,now)>(t==='Настрій'?0:1)?'on':''}" onclick="mark('${now}',trackers()[${i}])">${esc(t)}</button>`).join('')}</div>`;
 }
+const mkey=s=>String(s).toLowerCase().replace(/[^а-яіїє0-9]/g,'').replace(/^(.{4}).*?(\d{4})$/,'$1$2');
+const curMonth=()=>{const d=new Date(),n=d.toLocaleDateString('uk',{month:'long'})+d.getFullYear();return plan.months.findIndex(m=>mkey(m)===mkey(n))};
+const active=(r,m)=>r.cells.map((c,i)=>c&&c.text&&(m<0||(i<=m&&m<i+c.span))?{...c,i}:null).filter(Boolean);
+const period=(i,n)=>plan.months[i]+(n>1?' – '+(plan.months[i+n-1]||''):'');
+function planCard(r,m){const a=active(r,m),k=plan.rows.indexOf(r);
+  return `<div class="row"><div onclick="editPlan(${k})"><b>${esc(r.grant)}</b>${r.name?': '+esc(r.name):''}${a.map(c=>`<small><i>${esc(period(c.i,c.span))}</i><br>${esc(c.text)}</small>`).join('')}</div><button class="check" aria-label="Створити задачу" onclick="toTask(${k})">＋</button></div>`}
+function toTask(k){const r=plan.rows[k];edit('Задачи','',{'Задача':r.name,'Проєкт':r.grant,'Сфера':'Работа'})}
+function grantsView(){
+  if(plan.error)return head('Гранти')+`<p>Таблиця не відкрилась: ${esc(plan.error)}</p>`;
+  const names=['Усі',...new Set(plan.rows.map(r=>r.grant))],m=pm??curMonth();
+  const rows=plan.rows.filter(r=>(grant==='Усі'||r.grant===grant)&&(m<0||active(r,m).length));
+  return `<header><h1>Гранти</h1><button class="btn" onclick="editPlan(-1)">Додати рядок</button></header>
+  <div class="chips">${names.map((n,i)=>`<button class="${n===grant?'on':''}" onclick="grant=[...new Set(['Усі',...plan.rows.map(r=>r.grant)])][${i}];render()">${esc(n)}</button>`).join('')}</div>
+  <label>Місяць<select onchange="pm=+this.value;render()"><option value="-1">Увесь план</option>${plan.months.map((x,i)=>`<option value="${i}" ${i===m?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`+(rows.map(r=>planCard(r,m)).join('')||'<p>На цей місяць нічого немає.</p>');
+}
+function editPlan(k){
+  const r=plan.rows[k],cells=r?r.cells:plan.months.map(()=>({text:'',span:1}));
+  const names=[...new Set(plan.rows.map(x=>x.grant))];
+  $('dlg').innerHTML=`<form>${r?`<h2>${esc(r.grant)}</h2>`:`<label>Проєкт (оберіть або впишіть новий)<input name="grant" list="gl" required value="${grant==='Усі'?'':esc(grant)}"><datalist id="gl">${names.map(n=>`<option value="${esc(n)}">`).join('')}</datalist></label>`}
+  <label>Напрям роботи<textarea name="name" rows="2">${esc(r?r.name:'')}</textarea></label>${cells.map((c,i)=>c?`<label>${esc(period(i,c.span))}<textarea name="m${i}" rows="${c.text?3:1}">${esc(c.text)}</textarea></label>`:'').join('')}
+  <button class="btn">Зберегти</button> <button type="button" onclick="$('dlg').close()">Скасувати</button></form>`;
+  const f=$('dlg').querySelector('form');
+  f.onsubmit=e=>{e.preventDefault();const d=new FormData(f),months={},clean=s=>String(s).replace(/\r/g,'');
+    cells.forEach((c,i)=>{if(c&&clean(d.get('m'+i))!==clean(c.text))months[i]=clean(d.get('m'+i))});
+    const name=clean(d.get('name'));
+    send({action:'plan',row:r?r.row:0,grant:r?r.grant:d.get('grant').trim(),oldName:r?r.name:'',name:r&&name===clean(r.name)?undefined:name,months})};
+  $('dlg').showModal();
+}
 async function api(body){
   let pass=get('pass')||prompt('Пароль');
   const r=await (await fetch(API,{method:'POST',body:JSON.stringify({...body,password:pass})})).json();
@@ -115,7 +144,7 @@ async function api(body){
   localStorage.setItem('pass',pass);return r;
 }
 async function load(){
-  try{const r=await api({action:'load'});db=r.data;events=r.events;render()}
+  try{const r=await api({action:'load'});db=r.data;events=r.events;plan=r.plan||plan;render()}
   catch(e){$('app').innerHTML=`<p>Не вдалося завантажити: ${esc(e.message)}</p><button class="btn" onclick="load()">Спробувати ще раз</button>`}
 }
 async function send(body){
@@ -146,12 +175,14 @@ function render(){
     h=head('Сьогодні','Задачи')+hero(all,now)+
     block('Прострочене','Задачи',mine.filter(t=>t['Срок']&&t['Срок']<now))+
     block('На сьогодні','Задачи',mine.filter(t=>t['Срок']===now))+
+    (curMonth()<0?'':'<h2>Гранти цього місяця</h2>'+plan.rows.filter(r=>active(r,curMonth()).length).map(r=>planCard(r,curMonth())).join(''))+
     `<h2>Події календаря</h2>`+(events.filter(e=>e.date===now).map(e=>`<div class="row">${esc(e.title)}</div>`).join('')||'<p>Подій немає.</p>')+
     block('Найближчі 7 днів','Задачи',mine.filter(t=>t['Срок']>now&&t['Срок']<=week))+
     block('Без терміну','Задачи',mine.filter(t=>!t['Срок']))+
     block('Чекаю відповіді','Задачи',open.filter(t=>t['Чекаю']))+
     block('Дедлайни проєктів','Проекты',list('Проекты').filter(p=>p['Дедлайн']&&p['Дедлайн']<=week&&p['Статус']!=='Завершено'));
-  }else if(tab==='Мій рік')h=yearView();
+  }else if(tab==='Гранти')h=grantsView();
+  else if(tab==='Мій рік')h=yearView();
   else if(tab==='Задачі')h=head(tab,'Задачи')+block('Активні','Задачи',open)+block('Виконані','Задачи',all.filter(t=>t['Статус']==='Выполнено').reverse());
   else if(tab==='Проєкти')h=head(tab,'Проекты')+[...new Set([...STAGES,...list('Проекты').map(p=>p['Статус'])])].map(s=>{const a=list('Проекты').filter(p=>p['Статус']===s);return a.length?block(esc(s||'Без етапу'),'Проекты',a):''}).join('');
   else if(tab==='Нотатки')h=head(tab,'Заметки')+'<br>'+list('Заметки').slice().reverse().map(x=>row('Заметки',x)).join('');
@@ -171,11 +202,11 @@ function render(){
 function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);render()}
 function toggle(id){const t=list('Задачи').find(t=>String(t.ID)===id),done=t['Статус']!=='Выполнено';
   send({action:'save',sheet:'Задачи',id,item:{'Статус':done?'Выполнено':'Активно','Дата_выполнения':done?iso(new Date()):''}})}
-function edit(s,id){
+function edit(s,id,preset={}){
   const x=list(s).find(r=>String(r.ID)===id)||{};
   const fields=F[s].map(([k,label,type])=>{
-    const v=x[k]??(k==='Срок'&&tab==='Календар'?picked:'');
-    if(type==='project')type=['',...list('Проекты').map(p=>p['Название'])];
+    const v=x[k]??preset[k]??(k==='Срок'&&tab==='Календар'?picked:'');
+    if(type==='project')type=[...new Set(['',...list('Проекты').map(p=>p['Название']),...plan.rows.map(r=>r.grant)])];
     let input;
     if(Array.isArray(type)){const o=v===''||type.map(String).includes(String(v))?type:[v,...type];
       input=`<select name="${k}">${o.map(a=>`<option value="${esc(a)}" ${String(a)===String(v)?'selected':''}>${esc(UA[a]||a||'—')}</option>`).join('')}</select>`}
