@@ -1,500 +1,197 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#fdf8f3" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" href="icon.png" />
-  <link rel="apple-touch-icon" href="icon.png" />
-  <title>Трекер-планер 2027 ✨</title>
-  <style>
-    :root {
-      --bg: #fdf8f3; --card: #fffcf9; --text: #3e3632; --muted: #8c7e76;
-      --sage: #8ab096; --coral: #e09f9b; --sand: #e6ccb2; --border: #efe5dc;
-      --shadow: 0 8px 24px rgba(120, 95, 80, 0.08);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg); color: var(--text); padding-bottom: 95px;
-    }
-    header {
-      padding: 20px 20px 10px; max-width: 1080px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-    }
-    h1 { margin: 0; font-size: 22px; font-weight: 700; }
-    .subtitle { font-size: 13px; color: var(--muted); }
-    .btn {
-      background: var(--sage); color: #fff; border: none; padding: 9px 15px;
-      border-radius: 13px; font-weight: 600; cursor: pointer; font-size: 13px;
-    }
-    .btn-light { background: #fff; color: var(--text); border: 1px solid var(--border); }
-    .tabs {
-      max-width: 1080px; margin: 0 auto 14px; padding: 0 20px;
-      display: flex; gap: 8px; overflow-x: auto;
-    }
-    .tab {
-      background: #fff; border: 1px solid var(--border); padding: 8px 14px;
-      border-radius: 999px; font-size: 13px; white-space: nowrap; cursor: pointer; color: var(--muted);
-    }
-    .tab.active { background: var(--text); color: #fff; border-color: var(--text); }
-    main { max-width: 1080px; margin: 0 auto; padding: 0 20px; display: grid; gap: 16px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 22px; padding: 18px; box-shadow: var(--shadow);
-    }
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 12px; }
-    .stat-num { font-size: 26px; font-weight: 700; margin-top: 4px; }
-
-    /* Задачи */
-    .task-item {
-      display: flex; align-items: flex-start; gap: 10px;
-      padding: 10px 12px; background: #fff; border: 1px solid var(--border);
-      border-radius: 14px; margin-top: 8px;
-    }
-    .task-check {
-      width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--sage);
-      background: #fff; cursor: pointer; flex-shrink: 0; margin-top: 1px;
-      display: flex; align-items: center; justify-content: center; font-size: 12px;
-    }
-    .task-check:hover { background: #e8f3eb; }
-    .task-meta { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-    .pill {
-      background: #f1e9e1; padding: 2px 9px; border-radius: 999px;
-      font-size: 11px; color: var(--text); white-space: nowrap;
-    }
-    .pill.work { background: #e6eef4; color: #3d5a73; }
-    .pill.date { background: #f9e6e2; color: #8c4a3e; }
-    .pill.flex { background: #eaf3ec; color: #3b6347; }
-
-    /* Заметки */
-    .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 10px; }
-    .note-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 16px;
-      padding: 14px; display: flex; flex-direction: column; gap: 6px;
-    }
-    .note-links { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
-    .link-chip {
-      text-decoration: none; font-size: 12px; padding: 4px 10px;
-      background: #f5efe8; color: var(--text); border-radius: 999px;
-      border: 1px solid var(--border);
-    }
-    .link-chip:hover { background: #eae0d5; }
-
-    /* Календарь */
-    .cal-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-    .cal-nav { display: flex; align-items: center; gap: 8px; }
-    .cal-nav button { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 5px 11px; cursor: pointer; }
-    .weekdays, .month-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .weekdays { text-align: center; font-size: 11px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
-    .day-cell {
-      aspect-ratio: 1; min-height: 42px; border-radius: 12px; background: #f5efe8;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      cursor: pointer; font-size: 13px; font-weight: 600;
-    }
-    .day-cell.empty { background: transparent; cursor: default; }
-    .day-cell.today { border: 2px solid var(--text); }
-    .day-cell.m1 { background: #e8a598; color: #fff; }
-    .day-cell.m2 { background: #f2c6a0; }
-    .day-cell.m3 { background: #f5df98; }
-    .day-cell.m4 { background: #b7d7c0; color: #2b4232; }
-    .day-cell.m5 { background: #7aa888; color: #fff; }
-    .day-dots { display: flex; gap: 3px; margin-top: 3px; }
-    .dot-cal { width: 5px; height: 5px; border-radius: 50%; background: #5c4b43; }
-    .day-cell.m1 .dot-cal, .day-cell.m5 .dot-cal { background: #fff; }
-    .dot-entry { width: 5px; height: 5px; border-radius: 50%; background: #e07a5f; }
-
-    /* Модалки */
-    .modal-bg {
-      position: fixed; inset: 0; background: rgba(62,54,50,0.35);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #fffcf9; border-radius: 22px; padding: 20px; width: 100%;
-      max-width: 440px; max-height: 85vh; overflow-y: auto;
-    }
-    .modal label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
-    .modal input, .modal select, .modal textarea {
-      width: 100%; padding: 9px 12px; border: 1px solid var(--border);
-      border-radius: 12px; margin-top: 4px; font-size: 14px; font-family: inherit; background: #fff;
-    }
-    .mood-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
-    .mood-btn { padding: 10px 4px; border-radius: 12px; border: none; font-weight: 700; cursor: pointer; }
-    .mood-btn.m1 { background: #e8a598; color: #fff; }
-    .mood-btn.m2 { background: #f2c6a0; }
-    .mood-btn.m3 { background: #f5df98; }
-    .mood-btn.m4 { background: #b7d7c0; }
-    .mood-btn.m5 { background: #7aa888; color: #fff; }
-    .list-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 14px; gap: 8px; }
-
-    /* Панда */
-    #pandaWrap { position: fixed; bottom: 12px; left: 20px; z-index: 90; transition: left 3s linear; cursor: pointer; }
-    #pandaSprite { font-size: 40px; }
-    #pandaBubble {
-      position: absolute; bottom: 50px; left: 0; width: 220px; background: #fff;
-      border: 1px solid var(--border); border-radius: 16px; padding: 10px; font-size: 12px;
-      box-shadow: var(--shadow); display: none;
-    }
-    #pandaBubble.open { display: block; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8a1f4d">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Мій планер 2027</title>
+<style>
+:root{--bg:#fbeff2;--card:#fffafb;--ink:#3d1f2d;--muted:#86606f;--plum:#8a1f4d;--leaf:#e2ecd9;--rose:#fbd3dc;--line:#f2d6de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+h1,h2{font-family:Georgia,serif;margin:0}h1{font-size:26px}h2{font-size:19px;margin:22px 0 8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;overflow-x:auto;background:var(--plum);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;background:none;color:#fff;border:0;padding:10px 8px;border-radius:12px}
+nav .on{background:#fff;color:var(--plum)}
+main{max-width:760px;margin:auto;padding:20px 16px 100px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:12px;padding:9px 14px}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;overflow-wrap:anywhere}
+.row>div{flex:1;cursor:pointer}.row small{display:block;color:var(--muted)}
+.late{background:var(--rose)}.wait{background:var(--leaf)}
+.check{width:28px;height:28px;border-radius:50%;border:2px solid var(--plum);background:#fff;color:var(--plum);flex:none}
+dialog{border:0;border-radius:18px;padding:18px;width:min(440px,94vw);background:var(--card);color:var(--ink)}
+label{display:block;font-size:14px;color:var(--muted);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.cal .has{background:var(--leaf);font-weight:700}.cal .sel{outline:2px solid var(--plum)}
+@media(min-width:800px){nav{top:0;right:auto;width:180px;flex-direction:column;padding:16px 10px}nav button{flex:none;text-align:left}body{padding-left:180px}}
+h1,h2{color:var(--plum)}
+.row{border-radius:18px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#8a1f4d,#c2577f);color:#fff;border-radius:24px;padding:20px;margin:12px 0}
+.hero h2{color:#fff;margin:0;font-style:italic;font-size:24px}
+.ring{width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center}
+.ring b{width:64px;height:64px;border-radius:50%;background:#8a1f4d;display:grid;place-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px}
+.chips .on{background:var(--plum);color:#fff}
+.year{display:grid;grid-template-columns:22px repeat(12,1fr);gap:3px;max-width:430px;font-size:11px;text-align:center;align-items:center}
+.year button{aspect-ratio:1;border:0;border-radius:4px;padding:0;background:#f1e2e6}
+.year button:disabled{opacity:.45}
+.year .now{outline:2px solid var(--plum)}
+</style>
 </head>
 <body>
-
-<header>
-  <div>
-    <h1>Трекер-планер 2027 ✨</h1>
-    <div class="subtitle" id="syncStatus">Загрузка...</div>
-  </div>
-  <div style="display:flex; gap:8px;">
-    <button class="btn btn-light" onclick="loadData()">↻</button>
-    <button class="btn btn-light" onclick="openModal('Заметки')">+ Заметка</button>
-    <button class="btn" onclick="openModal('Задачи')">+ Задача</button>
-  </div>
-</header>
-
-<div class="tabs" id="tabs"></div>
-<main id="app"></main>
-
-<!-- Модалка добавления -->
-<div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
-  <div class="modal">
-    <h3 style="margin:0 0 8px;">Новая запись</h3>
-    <label>Раздел</label>
-    <select id="mCat" onchange="renderModalFields()">
-      <option value="Задачи">Задача</option>
-      <option value="Заметки">Рабочая заметка (со ссылками)</option>
-      <option value="Проекты">Проекты</option>
-      <option value="Достижения">Достижения</option>
-      <option value="Книги">Книги</option>
-      <option value="Учёба">Учёба</option>
-      <option value="Мероприятия">Мероприятия</option>
-      <option value="Оценка_дня">Оценка дня</option>
-      <option value="Фильмы_сериалы">Фильмы / сериалы</option>
-      <option value="Готовка">Готовка</option>
-      <option value="Творчество">Творчество</option>
-      <option value="Песни">Песни</option>
-    </select>
-    <div id="mFields"></div>
-    <div style="display:flex; gap:8px; margin-top:16px;">
-      <button class="btn btn-light" style="flex:1;" onclick="closeModal()">Отмена</button>
-      <button class="btn" style="flex:1;" onclick="saveEntry()">Сохранить</button>
-    </div>
-  </div>
-</div>
-
-<!-- Модалка дня -->
-<div class="modal-bg" id="dayModalBg" onclick="if(event.target===this) closeDayModal()">
-  <div class="modal">
-    <div style="display:flex; justify-content:space-between; align-items:center;">
-      <h3 style="margin:0;" id="dayModalTitle">День</h3>
-      <button class="btn btn-light" style="padding:4px 10px;" onclick="closeDayModal()">✕</button>
-    </div>
-    <div class="subtitle" style="margin-top:10px;">Оценка дня</div>
-    <div class="mood-picker">
-      <button class="mood-btn m1" onclick="saveQuickMood(1)">1</button>
-      <button class="mood-btn m2" onclick="saveQuickMood(2)">2</button>
-      <button class="mood-btn m3" onclick="saveQuickMood(3)">3</button>
-      <button class="mood-btn m4" onclick="saveQuickMood(4)">4</button>
-      <button class="mood-btn m5" onclick="saveQuickMood(5)">5</button>
-    </div>
-    <input id="dayMoodNote" placeholder="Короткая заметка дня" style="margin-top:8px;" />
-    <div id="dayContent" style="margin-top:12px;"></div>
-  </div>
-</div>
-
-<div id="pandaWrap" onclick="document.getElementById('pandaBubble').classList.toggle('open')">
-  <div id="pandaBubble" onclick="event.stopPropagation()">
-    <div id="pandaText">Всё под контролем! 🌿</div>
-  </div>
-  <div id="pandaSprite">🦊</div>
-</div>
-
+<nav id="nav"></nav>
+<main id="app">Завантаження…</main>
+<dialog id="dlg"></dialog>
 <script>
-const API_URL = 'https://script.google.com/macros/s/AKfycbwvzzaDXdQOLvkK__yGQz8guScQC1UrL8UeACqh9mncrcBQJrFrKQGRQJcS0s_mFfBnVg/exec';
-const TABS = ['Планер', 'Заметки', 'Календарь', 'Проекты', 'Достижения', 'Книги', 'Учёба', 'Песни', 'Ещё'];
-const MONTHS_RU = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const API='ВСТАВТЕ_СЮДИ_НОВУ_АДРЕСУ';
+const TABS=['Сьогодні','Задачі','Проєкти','Нотатки','Календар','Мій рік','Особисте'];
+const STAGES=['Ідея','Готуємо','Подано','Схвалено','Відмова','Звітування','Завершено'];
+// поле: [колонка, підпис, тип або варіанти]
+const F={
+'Задачи':[['Задача','Що зробити'],['Срок','Термін','date'],['Проєкт','Проєкт','project'],['Пріоритет','Пріоритет',['Звичайний','Високий']],['Чекаю','Чекаю відповіді від'],['Сфера','Сфера',['Работа','Личное']],['Статус','Статус',['Активно','Выполнено']]],
+'Проекты':[['Название','Назва'],['Донор / Партнёр','Донор або партнер'],['Статус','Етап',STAGES],['Дедлайн','Найближчий дедлайн','date'],['Посилання','Посилання на папку чи документ','url'],['Комментарий','Коментар','area']],
+'Заметки':[['Заголовок','Заголовок'],['Тег','Тег або проєкт'],['Текст','Текст','area'],['Ссылка_1','Посилання 1','url'],['Ссылка_2','Посилання 2','url']],
+'Книги':[['Название','Назва'],['Автор','Автор'],['Оценка','Оцінка'],['Заметка','Нотатка']],
+'Учёба':[['Название','Назва'],['Формат','Формат'],['Тема','Тема'],['Сертификат','Сертифікат']],
+'Мероприятия':[['Название','Назва'],['Роль','Роль'],['Заметка','Нотатка']],
+'Достижения':[['Название','Назва'],['Масштаб','Масштаб'],['Комментарий','Коментар']],
+'Оценка_дня':[['Оценка','Оцінка дня',['5','4','3','2','1']],['Заметка','Нотатка']],
+'Фильмы_сериалы':[['Название','Назва'],['Тип','Тип'],['Страна','Країна'],['Статус','Статус'],['Оценка','Оцінка']],
+'Готовка':[['Блюдо','Страва'],['Тип','Тип'],['Оценка','Оцінка'],['Повторить','Повторити?']],
+'Творчество':[['Проект','Назва'],['Вид','Вид'],['Заметка','Нотатка']],
+'Песни':[['Название','Назва'],['Исполнитель','Виконавець'],['Заметка','Нотатка']]};
+const NAMES={'Книги':'Книги','Учёба':'Навчання','Мероприятия':'Заходи','Достижения':'Досягнення','Оценка_дня':'Оцінки днів','Фильмы_сериалы':'Фільми й серіали','Готовка':'Готування','Творчество':'Творчість','Песни':'Пісні'};
+const UA={'Работа':'Робота','Личное':'Особисте','Активно':'Активна','Выполнено':'Виконана'};
+let tracker='Настрій',db={},events=[],tab=TABS[0],other='Книги',month=new Date(),picked;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const iso=d=>d.toLocaleDateString('sv');
+const list=s=>db[s]||[];
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
-let activeTab = 'Планер';
-let db = {};
-let calEvents = [];
-let viewYear = new Date().getFullYear();
-let viewMonth = new Date().getMonth();
-let selectedDayStr = '';
-
-function getToday() {
-  const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const MOOD=['#e5405e','#f6a08f','#fbe88a','#bfe3b4','#6fb98a'];
+const trackers=()=>[...new Set(['Настрій','Читання','Рух',...list('Трекери').map(x=>String(x['Трекер'])),tracker])];
+const levels=t=>t==='Настрій'?MOOD.map((c,i)=>[i+1,c,['Жахливо','Погано','Так собі','Добре','Чудово'][i]]):[[1,'#f7c6d9','Ні'],[2,'#d6447f','Так']];
+function entry(t,d){const m=t==='Настрій';return list(m?'Оценка_дня':'Трекери').filter(x=>x['Дата']===d&&(m||x['Трекер']===t)).pop()}
+const value=(t,d)=>+(entry(t,d)||{})[t==='Настрій'?'Оценка':'Рівень']||0;
+function mark(d,t=tracker){
+  const ti=trackers().indexOf(t);
+  $('dlg').innerHTML=`<h2>${esc(t)}</h2><p>${d}</p><div class="chips">${levels(t).map(([v,c,n])=>`<button style="background:${c};color:#2b1520" onclick="saveMark('${d}',${ti},${v})">${n}</button>`).join('')}</div><button onclick="$('dlg').close()">Скасувати</button>`;
+  $('dlg').showModal();
 }
-
-async function loadData() {
-  document.getElementById('syncStatus').textContent = 'Синхронизация...';
-  try {
-    const res = await fetch(API_URL);
-    const json = await res.json();
-    if (json.ok) {
-      db = json.data || {};
-      calEvents = json.calendarEvents || [];
-      document.getElementById('syncStatus').textContent = `Синхронизировано · Google Календарь: ${calEvents.length}`;
-      render();
-    }
-  } catch (e) {
-    document.getElementById('syncStatus').textContent = 'Ошибка соединения';
+function saveMark(d,ti,v){
+  const t=trackers()[ti],m=t==='Настрій';
+  send({action:'save',sheet:m?'Оценка_дня':'Трекери',id:(entry(t,d)||{}).ID,item:m?{'Дата':d,'Оценка':v}:{'Дата':d,'Трекер':t,'Рівень':v}});
+}
+function addTracker(){const n=(prompt('Назва трекера, наприклад «Вода»')||'').trim();if(n){tracker=n;render()}}
+function yearView(){
+  const y=new Date().getFullYear(),now=iso(new Date());
+  let cells='<span></span>'+[...'СЛБКТЧЛСВЖЛГ'].map(m=>`<b>${m}</b>`).join('');
+  for(let d=1;d<=31;d++){cells+=`<span>${d}</span>`;
+    for(let m=0;m<12;m++){const x=new Date(y,m,d),s=iso(x);
+      if(x.getMonth()!==m){cells+='<span></span>';continue}
+      const l=levels(tracker).find(l=>l[0]===value(tracker,s));
+      cells+=`<button aria-label="${s}" class="${s===now?'now':''}" ${s>now?'disabled':''} style="${l?'background:'+l[1]:''}" onclick="mark('${s}')"></button>`}}
+  return `<header><h1>Мій ${y} рік</h1></header><div class="chips">${trackers().map((t,i)=>`<button class="${t===tracker?'on':''}" onclick="tracker=trackers()[${i}];render()">${esc(t)}</button>`).join('')}<button onclick="addTracker()">+ трекер</button></div>
+  <div class="chips">${levels(tracker).map(l=>`<span><span style="color:${l[1]}">■</span> ${l[2]}</span>`).join('')}</div><div class="year">${cells}</div>`;
+}
+function hero(all,now){
+  const due=all.filter(t=>t['Срок']===now||t['Дата_выполнения']===now),done=due.filter(t=>t['Статус']==='Выполнено').length;
+  const p=due.length?Math.round(done/due.length*100):0,h=new Date().getHours();
+  return `<div class="hero"><div><h2>${h<12?'Доброго ранку':h<18?'Добрий день':'Добрий вечір'} 🌸</h2>${new Date().toLocaleDateString('uk',{weekday:'long',day:'numeric',month:'long'})}<br>Виконано ${done} з ${due.length} на сьогодні</div><div class="ring" style="background:conic-gradient(#ffd3e2 ${p}%,#ffffff33 0)"><b>${p}%</b></div></div>
+  <div class="chips">${trackers().map((t,i)=>`<button class="${value(t,now)>(t==='Настрій'?0:1)?'on':''}" onclick="mark('${now}',trackers()[${i}])">${esc(t)}</button>`).join('')}</div>`;
+}
+async function api(body){
+  let pass=get('pass')||prompt('Пароль');
+  const r=await (await fetch(API,{method:'POST',body:JSON.stringify({...body,password:pass})})).json();
+  if(!r.ok){if(r.error==='Неправильний пароль')localStorage.removeItem('pass');throw Error(r.error)}
+  localStorage.setItem('pass',pass);return r;
+}
+async function load(){
+  try{const r=await api({action:'load'});db=r.data;events=r.events;render()}
+  catch(e){$('app').innerHTML=`<p>Не вдалося завантажити: ${esc(e.message)}</p><button class="btn" onclick="load()">Спробувати ще раз</button>`}
+}
+async function send(body){
+  try{await api(body);$('dlg').close();await load()}catch(e){alert('Не збережено: '+e.message)}
+}
+const head=(t,s)=>`<header><h1>${t}</h1>${s?`<button class="btn" onclick="edit('${s}')">Додати</button>`:''}</header>`;
+function row(s,x){
+  const task=s==='Задачи',done=x['Статус']==='Выполнено';
+  const title=x[F[s][0][0]];
+  const info=task?[x['Проєкт'],x['Срок'],x['Пріоритет']==='Високий'&&'важливо',x['Чекаю']&&'чекаю: '+x['Чекаю']]
+    :s==='Проекты'?[x['Статус'],x['Донор / Партнёр'],x['Дедлайн']&&'до '+x['Дедлайн']]
+    :s==='Заметки'?[x['Тег'],x['Текст']]:[x['Дата'],x[F[s][1][0]]];
+  const links=['Ссылка_1','Ссылка_2','Посилання'].map(k=>x[k]).filter(u=>/^https?:\/\//i.test(u))
+    .map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">Відкрити</a>`).join(' ');
+  const cls=task&&!done?(x['Срок']&&x['Срок']<iso(new Date())?'late':x['Чекаю']?'wait':''):'';
+  return `<div class="row ${cls}">${task?`<button class="check" aria-label="Змінити статус" onclick="toggle('${esc(x.ID)}')">${done?'✓':''}</button>`:''}
+  <div onclick="edit('${s}','${esc(x.ID)}')">${esc(title)}<small>${info.filter(Boolean).map(esc).join(', ')}</small></div>${links}</div>`;
+}
+const block=(title,s,items)=>`<h2>${title}</h2>`+(items.map(x=>row(s,x)).join('')||'<p>Поки порожньо.</p>');
+const sorted=a=>a.sort((a,b)=>(b['Пріоритет']==='Високий')-(a['Пріоритет']==='Високий')||String(a['Срок']||'9').localeCompare(String(b['Срок']||'9')));
+function render(){
+  $('nav').innerHTML=TABS.map(t=>`<button class="${t===tab?'on':''}" onclick="tab='${t}';render()">${t}</button>`).join('');
+  const all=list('Задачи'),open=sorted(all.filter(t=>t['Статус']!=='Выполнено'));
+  const now=iso(new Date()),week=iso(new Date(Date.now()+7*864e5));
+  let h='';
+  if(tab==='Сьогодні'){
+    const mine=open.filter(t=>!t['Чекаю']);
+    h=head('Сьогодні','Задачи')+hero(all,now)+
+    block('Прострочене','Задачи',mine.filter(t=>t['Срок']&&t['Срок']<now))+
+    block('На сьогодні','Задачи',mine.filter(t=>t['Срок']===now))+
+    `<h2>Події календаря</h2>`+(events.filter(e=>e.date===now).map(e=>`<div class="row">${esc(e.title)}</div>`).join('')||'<p>Подій немає.</p>')+
+    block('Найближчі 7 днів','Задачи',mine.filter(t=>t['Срок']>now&&t['Срок']<=week))+
+    block('Без терміну','Задачи',mine.filter(t=>!t['Срок']))+
+    block('Чекаю відповіді','Задачи',open.filter(t=>t['Чекаю']))+
+    block('Дедлайни проєктів','Проекты',list('Проекты').filter(p=>p['Дедлайн']&&p['Дедлайн']<=week&&p['Статус']!=='Завершено'));
+  }else if(tab==='Мій рік')h=yearView();
+  else if(tab==='Задачі')h=head(tab,'Задачи')+block('Активні','Задачи',open)+block('Виконані','Задачи',all.filter(t=>t['Статус']==='Выполнено').reverse());
+  else if(tab==='Проєкти')h=head(tab,'Проекты')+[...new Set([...STAGES,...list('Проекты').map(p=>p['Статус'])])].map(s=>{const a=list('Проекты').filter(p=>p['Статус']===s);return a.length?block(esc(s||'Без етапу'),'Проекты',a):''}).join('');
+  else if(tab==='Нотатки')h=head(tab,'Заметки')+'<br>'+list('Заметки').slice().reverse().map(x=>row('Заметки',x)).join('');
+  else if(tab==='Особисте')h=head(tab,other)+`<label><select onchange="other=this.value;render()">${Object.keys(NAMES).map(k=>`<option value="${k}" ${k===other?'selected':''}>${NAMES[k]}</option>`).join('')}</select></label>`+list(other).slice().reverse().map(x=>row(other,x)).join('');
+  else{
+    const y=month.getFullYear(),m=month.getMonth();picked=picked||now;
+    let cells='<span></span>'.repeat((new Date(y,m,1).getDay()+6)%7);
+    for(let d=1;d<=new Date(y,m+1,0).getDate();d++){const s=iso(new Date(y,m,d));
+      cells+=`<button class="${events.some(e=>e.date===s)||all.some(t=>t['Срок']===s)?'has':''} ${s===picked?'sel':''}" onclick="picked='${s}';render()">${d}</button>`}
+    h=head(month.toLocaleDateString('uk',{month:'long',year:'numeric'}),'Задачи')+
+    `<p><button class="btn" onclick="move(-1)">Назад</button> <button class="btn" onclick="move(1)">Далі</button></p><div class="cal">${['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<span>${d}</span>`).join('')}${cells}</div>
+    <h2>${picked}</h2>`+events.filter(e=>e.date===picked).map(e=>`<div class="row">${esc(e.title)}</div>`).join('')+
+    block('Задачі','Задачи',all.filter(t=>t['Срок']===picked));
   }
+  $('app').innerHTML=h;
 }
-
-function renderTabs() {
-  document.getElementById('tabs').innerHTML = TABS.map(t =>
-    `<button class="tab ${activeTab===t?'active':''}" onclick="activeTab='${t}';render()">${t}</button>`
-  ).join('');
+function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);render()}
+function toggle(id){const t=list('Задачи').find(t=>String(t.ID)===id),done=t['Статус']!=='Выполнено';
+  send({action:'save',sheet:'Задачи',id,item:{'Статус':done?'Выполнено':'Активно','Дата_выполнения':done?iso(new Date()):''}})}
+function edit(s,id){
+  const x=list(s).find(r=>String(r.ID)===id)||{};
+  const fields=F[s].map(([k,label,type])=>{
+    const v=x[k]??(k==='Срок'&&tab==='Календар'?picked:'');
+    if(type==='project')type=['',...list('Проекты').map(p=>p['Название'])];
+    let input;
+    if(Array.isArray(type)){const o=v===''||type.map(String).includes(String(v))?type:[v,...type];
+      input=`<select name="${k}">${o.map(a=>`<option value="${esc(a)}" ${String(a)===String(v)?'selected':''}>${esc(UA[a]||a||'—')}</option>`).join('')}</select>`}
+    else if(type==='area')input=`<textarea name="${k}" rows="4">${esc(v)}</textarea>`;
+    else input=`<input name="${k}" type="${type||'text'}" value="${esc(v)}">`;
+    return `<label>${label}${input}</label>`}).join('');
+  $('dlg').innerHTML=`<form>${fields}<button class="btn">Зберегти</button> <button type="button" onclick="$('dlg').close()">Скасувати</button> ${id?'<button type="button" id="del">Видалити</button>':''}</form>`;
+  const f=$('dlg').querySelector('form');
+  f.onsubmit=e=>{e.preventDefault();const item=Object.fromEntries(new FormData(f));
+    if(!id)Object.assign(item,{'Дата':iso(new Date()),'Дата_создания':iso(new Date())});
+    if(s==='Задачи')item['Дата_выполнения']=item['Статус']==='Выполнено'?x['Дата_выполнения']||iso(new Date()):'';
+    send({action:'save',sheet:s,id,item})};
+  if(id)$('del').onclick=()=>confirm('Видалити запис назавжди?')&&send({action:'delete',sheet:s,id});
+  $('dlg').showModal();
 }
-
-function getActiveTasks() {
-  const tasks = (db['Задачи'] || []).filter(t => t['Статус'] !== 'Выполнено');
-  // Сначала задачи БЕЗ даты (гибкие), потом с датой по возрастанию
-  return tasks.sort((a, b) => {
-    const da = a['Срок'] || '';
-    const db_ = b['Срок'] || '';
-    if (!da && db_) return -1;
-    if (da && !db_) return 1;
-    return da.localeCompare(db_);
-  });
-}
-
-function getDoneTasksCount() {
-  return (db['Задачи'] || []).filter(t => t['Статус'] === 'Выполнено').length;
-}
-
-async function completeTask(id) {
-  // Сразу убираем из интерфейса, чтобы не мозолила глаза
-  db['Задачи'] = (db['Задачи'] || []).map(t =>
-    String(t['ID']) === String(id) ? { ...t, 'Статус': 'Выполнено' } : t
-  );
-  render();
-  petPanda('Минус одна задача! В копилку года ✨');
-  await fetch(API_URL, {
-    method: 'POST', mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ action: 'completeTask', id })
-  });
-}
-
-function renderTasksBlock() {
-  const list = getActiveTasks();
-  if (!list.length) return `<div class="subtitle" style="margin-top:8px;">Активных задач нет — можно выдохнуть! 🌿</div>`;
-  return list.map(t => `
-    <div class="task-item">
-      <div class="task-check" onclick="completeTask('${t['ID']}')" title="Вычеркнуть"></div>
-      <div style="flex:1;">
-        <div style="font-size:14px; font-weight:500;">${t['Задача']}</div>
-        <div class="task-meta">
-          <span class="pill ${t['Сфера']==='Работа'?'work':''}">${t['Сфера']||'Личное'}</span>
-          ${t['Срок'] ? `<span class="pill date">📅 ${t['Срок']}</span>` : `<span class="pill flex">без срока</span>`}
-        </div>
-      </div>
-    </div>
-  `).join('');
-}
-
-function renderNotesBlock(limit) {
-  let rows = (db['Заметки'] || []).slice().reverse();
-  if (limit) rows = rows.slice(0, limit);
-  if (!rows.length) return `<div class="subtitle" style="margin-top:8px;">Пока нет заметок со ссылками.</div>`;
-  return `<div class="notes-grid">` + rows.map(n => {
-    const links = [n['Ссылка_1'], n['Ссылка_2']].filter(Boolean).map((url, idx) => {
-      const label = url.includes('docs.google.com') ? '📄 Google Документ'
-        : url.includes('drive.google.com') ? '📁 Google Диск'
-        : `🔗 Ссылка ${idx + 1}`;
-      return `<a class="link-chip" href="${url}" target="_blank">${label}</a>`;
-    }).join('');
-    return `
-      <div class="note-card">
-        <div style="display:flex; justify-content:space-between; gap:6px;">
-          <b style="font-size:14px;">${n['Заголовок']}</b>
-          ${n['Тег'] ? `<span class="pill work">${n['Тег']}</span>` : ''}
-        </div>
-        ${n['Текст'] ? `<div style="font-size:13px; color:var(--muted); white-space:pre-line;">${n['Текст']}</div>` : ''}
-        ${links ? `<div class="note-links">${links}</div>` : ''}
-      </div>`;
-  }).join('') + `</div>`;
-}
-
-function renderPlanner() {
-  return `
-    <div class="stats-grid">
-      <div class="card"><div class="subtitle">Выполнено задач</div><div class="stat-num">${getDoneTasksCount()}</div></div>
-      <div class="card"><div class="subtitle">В работе сейчас</div><div class="stat-num">${getActiveTasks().length}</div></div>
-      <div class="card"><div class="subtitle">Достижения</div><div class="stat-num">${(db['Достижения']||[]).length}</div></div>
-      <div class="card"><div class="subtitle">Книги / Учёба</div><div class="stat-num">${(db['Книги']||[]).length} / ${(db['Учёба']||[]).length}</div></div>
-    </div>
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Мои задачи (гибкие сверху)</strong>
-        <button class="btn" style="padding:5px 11px; font-size:12px;" onclick="openModal('Задачи')">+ Задача</button>
-      </div>
-      ${renderTasksBlock()}
-    </div>
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong>Последние рабочие заметки</strong>
-        <button class="btn btn-light" style="padding:5px 11px; font-size:12px;" onclick="activeTab='Заметки';render()">Все заметки</button>
-      </div>
-      ${renderNotesBlock(4)}
-    </div>
-  `;
-}
-
-function renderCalendar() {
-  const moodMap = {};
-  (db['Оценка_дня'] || []).forEach(m => { moodMap[m['Дата']] = m['Оценка']; });
-  const eventDates = new Set(calEvents.map(e => e.date));
-  const entryDates = new Set();
-  Object.entries(db).forEach(([s, rows]) => {
-    if (s === 'Оценка_дня') return;
-    (rows || []).forEach(r => { if (r['Дата'] || r['Срок']) entryDates.add(r['Дата'] || r['Срок']); });
-  });
-
-  const first = new Date(viewYear, viewMonth, 1);
-  const days = new Date(viewYear, viewMonth + 1, 0).getDate();
-  let start = first.getDay() - 1; if (start < 0) start = 6;
-  const today = getToday();
-
-  let cells = '';
-  for (let i = 0; i < start; i++) cells += `<div class="day-cell empty"></div>`;
-  for (let d = 1; d <= days; d++) {
-    const ds = `${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-    const m = moodMap[ds] ? `m${moodMap[ds]}` : '';
-    cells += `<div class="day-cell ${m} ${ds===today?'today':''}" onclick="openDayModal('${ds}')">
-      <span>${d}</span>
-      <div class="day-dots">
-        ${eventDates.has(ds)?'<span class="dot-cal"></span>':''}
-        ${entryDates.has(ds)?'<span class="dot-entry"></span>':''}
-      </div>
-    </div>`;
-  }
-  return `
-    <div class="card">
-      <div class="cal-header">
-        <strong>Календарь</strong>
-        <div class="cal-nav">
-          <button onclick="viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--;}render()">‹</button>
-          <b>${MONTHS_RU[viewMonth]} ${viewYear}</b>
-          <button onclick="viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++;}render()">›</button>
-        </div>
-      </div>
-      <div class="weekdays"><div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div></div>
-      <div class="month-grid">${cells}</div>
-    </div>`;
-}
-
-function openDayModal(ds) {
-  selectedDayStr = ds;
-  document.getElementById('dayModalTitle').textContent = ds;
-  const evs = calEvents.filter(e => e.date === ds);
-  document.getElementById('dayContent').innerHTML =
-    (evs.length ? evs.map(e => `<div class="list-row"><span>📅 ${e.title}</span><span class="pill">${e.calendar}</span></div>`).join('')
-    : '<div class="subtitle">Событий в Google Календаре нет</div>');
-  document.getElementById('dayModalBg').classList.add('open');
-}
-function closeDayModal() { document.getElementById('dayModalBg').classList.remove('open'); }
-async function saveQuickMood(score) {
-  const note = document.getElementById('dayMoodNote').value.trim();
-  closeDayModal();
-  await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'text/plain'},
-    body: JSON.stringify({ sheet: 'Оценка_дня', row: [selectedDayStr, score, note] }) });
-  setTimeout(loadData, 1000);
-}
-
-function renderList(sheet) {
-  const rows = db[sheet] || [];
-  return `<div class="card"><strong>${sheet} (${rows.length})</strong>
-    ${rows.length ? rows.slice().reverse().map(r => {
-      const vals = Object.values(r).filter(Boolean);
-      return `<div class="list-row"><span>${vals[1]||vals[0]}</span><span class="pill">${vals[0]||''}</span></div>`;
-    }).join('') : '<div class="subtitle" style="margin-top:8px;">Пока пусто</div>'}
-  </div>`;
-}
-
-function render() {
-  renderTabs();
-  const app = document.getElementById('app');
-  if (activeTab === 'Планер') app.innerHTML = renderPlanner();
-  else if (activeTab === 'Заметки') app.innerHTML = `<div class="card"><strong>Рабочие заметки и ссылки</strong>${renderNotesBlock()}</div>`;
-  else if (activeTab === 'Календарь') app.innerHTML = renderCalendar();
-  else if (activeTab === 'Ещё') app.innerHTML = renderList('Мероприятия') + renderList('Фильмы_сериалы') + renderList('Готовка') + renderList('Творчество');
-  else app.innerHTML = renderList(activeTab);
-}
-
-function openModal(preset) {
-  if (preset) document.getElementById('mCat').value = preset;
-  renderModalFields();
-  document.getElementById('modalBg').classList.add('open');
-}
-function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
-
-function renderModalFields() {
-  const c = document.getElementById('mCat').value;
-  const el = document.getElementById('mFields');
-  if (c === 'Задачи') {
-    el.innerHTML = `
-      <label>Что нужно сделать?</label><input id="f1" placeholder="Например: Доделать отчёт" />
-      <label>Сфера</label><select id="f2"><option>Работа</option><option>Личное</option></select>
-      <label>Срок (оставь пустым, если без даты)</label><input type="date" id="f3" />`;
-  } else if (c === 'Заметки') {
-    el.innerHTML = `
-      <label>Заголовок</label><input id="f1" placeholder="Например: Заявка ПРООН" />
-      <label>Тег</label><input id="f2" placeholder="ДТКР / Гранты / Сайт" />
-      <label>Текст заметки</label><textarea id="f3" rows="3" placeholder="Важные детали..."></textarea>
-      <label>Ссылка на Google Диск / документ / сайт</label><input id="f4" placeholder="https://..." />
-      <label>Ещё одна ссылка (необязательно)</label><input id="f5" placeholder="https://..." />`;
-  } else {
-    el.innerHTML = `
-      <label>Дата</label><input type="date" id="fDate" value="${getToday()}" />
-      <label>Название</label><input id="f1" />
-      <label>Деталь (автор / статус / исполнитель)</label><input id="f2" />`;
-  }
-}
-
-async function saveEntry() {
-  const sheet = document.getElementById('mCat').value;
-  const id = Date.now().toString();
-  const today = getToday();
-  let row = [];
-
-  if (sheet === 'Задачи') {
-    const text = document.getElementById('f1').value.trim();
-    if (!text) return;
-    row = [id, today, document.getElementById('f3').value, text, document.getElementById('f2').value, 'Активно', ''];
-  } else if (sheet === 'Заметки') {
-    const title = document.getElementById('f1').value.trim();
-    if (!title) return;
-    row = [id, today, title, document.getElementById('f2').value.trim(), document.getElementById('f3').value.trim(),
-           document.getElementById('f4').value.trim(), document.getElementById('f5').value.trim()];
-  } else {
-    const f1 = document.getElementById('f1').value.trim();
-    if (!f1) return;
-    row = [document.getElementById('fDate').value, f1, document.getElementById('f2').value.trim()];
-  }
-
-  closeModal();
-  await fetch(API_URL, { method: 'POST', mode: 'no-cors', headers: {'Content-Type':'text/plain'},
-    body: JSON.stringify({ sheet, row }) });
-  petPanda('Сохранено! ✨');
-  setTimeout(loadData, 1000);
-}
-
-function petPanda(msg) {
-  document.getElementById('pandaText').textContent = msg;
-  document.getElementById('pandaBubble').classList.add('open');
-}
-setInterval(() => {
-  const p = document.getElementById('pandaWrap');
-  p.style.left = (20 + Math.random() * Math.max(40, window.innerWidth - 100)) + 'px';
-}, 5000);
-
-loadData();
+load();
 </script>
 </body>
 </html>
