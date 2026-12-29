@@ -44,14 +44,20 @@ h1,h2{color:var(--plum)}
 .year button:disabled{opacity:.45}
 .year .now{outline:2px solid var(--plum)}
 dialog{max-height:90vh}.row small{white-space:pre-line}
+details{margin-bottom:8px}summary{cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;font-weight:600}
+#fox{position:fixed;right:14px;bottom:80px;font-size:44px;background:none;border:0;z-index:5}
+#say{position:fixed;right:14px;bottom:145px;max-width:240px;background:var(--card);border:2px solid var(--plum);border-radius:18px;padding:12px;z-index:5}
+@media(min-width:800px){#fox{bottom:20px}#say{bottom:85px}}
 </style>
 </head>
 <body>
 <nav id="nav"></nav>
 <main id="app">Завантаження…</main>
 <dialog id="dlg"></dialog>
+<div id="say" role="status" hidden></div>
+<button id="fox" aria-label="Порада від лисички" onclick="fox()">🦊</button>
 <script>
-const API='https://script.google.com/macros/s/AKfycbxv3qb6Hkay_2MISupt0j2irohRvQUhnDU9jUpEsNr0IIxEsXYryCa8RnZqYaHLEtXneQ/exec';
+const API='ВСТАВТЕ_СЮДИ_НОВУ_АДРЕСУ';
 const TABS=['Сьогодні','Задачі','Проєкти','Гранти','Нотатки','Календар','Мій рік','Особисте'];
 const STAGES=['Ідея','Готуємо','Подано','Схвалено','Відмова','Звітування','Завершено'];
 // поле: [колонка, підпис, тип або варіанти]
@@ -88,7 +94,7 @@ function mark(d,t=tracker){
   $('dlg').showModal();
 }
 function saveMark(d,ti,v){
-  const t=trackers()[ti],m=t==='Настрій';
+  const t=trackers()[ti],m=t==='Настрій';party();
   send({action:'save',sheet:m?'Оценка_дня':'Трекери',id:(entry(t,d)||{}).ID,item:m?{'Дата':d,'Оценка':v}:{'Дата':d,'Трекер':t,'Рівень':v}});
 }
 function addTracker(){const n=(prompt('Назва трекера, наприклад «Вода»')||'').trim();if(n){tracker=n;render()}}
@@ -137,6 +143,40 @@ function editPlan(k){
     send({action:'plan',row:r?r.row:0,grant:r?r.grant:d.get('grant').trim(),oldName:r?r.name:'',name:r&&name===clean(r.name)?undefined:name,months})};
   $('dlg').showModal();
 }
+const some=(t,s,a)=>a.length?block(t,s,a):'';
+function grantsToday(){
+  const m=curMonth(),rows=m<0?[]:plan.rows.filter(r=>active(r,m).length);
+  if(!rows.length)return '';
+  return `<h2>Гранти: ${esc(plan.months[m])}</h2>`+[...new Set(rows.map(r=>r.grant))].map(g=>{const a=rows.filter(r=>r.grant===g);
+    return `<details><summary>${esc(g)} (${a.length})</summary>${a.map(r=>planCard(r,m)).join('')}</details>`}).join('');
+}
+function streak(){
+  const days=new Set([...list('Задачи').map(t=>t['Дата_выполнения']),...list('Оценка_дня').map(x=>x['Дата']),...list('Трекери').map(x=>x['Дата'])]);
+  const d=new Date();let n=0;
+  if(!days.has(iso(d)))d.setDate(d.getDate()-1);
+  while(days.has(iso(d))){n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function garden(){
+  const from=iso(new Date(Date.now()-6*864e5)),n=list('Задачи').filter(t=>t['Статус']==='Выполнено'&&t['Дата_выполнения']>=from).length;
+  return `<p>🔥 Днів поспіль: <b>${streak()}</b><br>Квітник за тиждень: ${n?'🌷'.repeat(Math.min(n,30)):'🌱 чекає на першу виконану справу'}</p>`;
+}
+function party(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  for(let i=0;i<28;i++){const e=document.createElement('span');e.textContent=['🌸','✨','💗','🌷'][i%4];
+    e.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:${16+Math.random()*18}px;pointer-events:none;z-index:9`;
+    document.body.append(e);
+    e.animate([{transform:'none'},{transform:`translateY(105vh) rotate(${Math.random()*720}deg)`}],{duration:1500+Math.random()*1500}).onfinish=()=>e.remove()}
+}
+function fox(){
+  const now=iso(new Date()),open=list('Задачи').filter(t=>t['Статус']!=='Выполнено'),late=open.filter(t=>t['Срок']&&t['Срок']<now).length;
+  const say=[late?`Прострочених задач: ${late}. Почнімо з однієї?`:'Прострочених задач немає. Гарна робота!',
+    open.length?`Маленький крок на зараз: «${sorted(open)[0]['Задача']}»`:'Активних задач немає. Можна й відпочити.',
+    'Випий води й розправ плечі 💧','Як настрій? Познач його квадратиком 🌸'];
+  $('say').textContent=say[Math.floor(Math.random()*say.length)];
+  $('say').hidden=false;clearTimeout(fox.t);fox.t=setTimeout(()=>$('say').hidden=true,5000);
+  $('fox').animate([{transform:'none'},{transform:'translateY(-18px) rotate(-10deg)'},{transform:'none'}],500);
+}
 async function api(body){
   let pass=get('pass')||prompt('Пароль');
   const r=await (await fetch(API,{method:'POST',body:JSON.stringify({...body,password:pass})})).json();
@@ -148,7 +188,7 @@ async function load(){
   catch(e){$('app').innerHTML=`<p>Не вдалося завантажити: ${esc(e.message)}</p><button class="btn" onclick="load()">Спробувати ще раз</button>`}
 }
 async function send(body){
-  try{await api(body);$('dlg').close();await load()}catch(e){alert('Не збережено: '+e.message)}
+  try{await api(body);$('dlg').close();await load()}catch(e){alert('Не збережено: '+e.message);await load()}
 }
 const head=(t,s)=>`<header><h1>${t}</h1>${s?`<button class="btn" onclick="edit('${s}')">Додати</button>`:''}</header>`;
 function row(s,x){
@@ -172,15 +212,14 @@ function render(){
   let h='';
   if(tab==='Сьогодні'){
     const mine=open.filter(t=>!t['Чекаю']);
-    h=head('Сьогодні','Задачи')+hero(all,now)+
-    block('Прострочене','Задачи',mine.filter(t=>t['Срок']&&t['Срок']<now))+
-    block('На сьогодні','Задачи',mine.filter(t=>t['Срок']===now))+
-    (curMonth()<0?'':'<h2>Гранти цього місяця</h2>'+plan.rows.filter(r=>active(r,curMonth()).length).map(r=>planCard(r,curMonth())).join(''))+
-    `<h2>Події календаря</h2>`+(events.filter(e=>e.date===now).map(e=>`<div class="row">${esc(e.title)}</div>`).join('')||'<p>Подій немає.</p>')+
-    block('Найближчі 7 днів','Задачи',mine.filter(t=>t['Срок']>now&&t['Срок']<=week))+
-    block('Без терміну','Задачи',mine.filter(t=>!t['Срок']))+
-    block('Чекаю відповіді','Задачи',open.filter(t=>t['Чекаю']))+
-    block('Дедлайни проєктів','Проекты',list('Проекты').filter(p=>p['Дедлайн']&&p['Дедлайн']<=week&&p['Статус']!=='Завершено'));
+    h=head('Сьогодні','Задачи')+hero(all,now)+garden()+
+    some('Прострочене','Задачи',mine.filter(t=>t['Срок']&&t['Срок']<now))+
+    some('На сьогодні','Задачи',mine.filter(t=>t['Срок']===now))+
+    (events.some(e=>e.date===now)?'<h2>Події календаря</h2>'+events.filter(e=>e.date===now).map(e=>`<div class="row">${esc(e.title)}</div>`).join(''):'')+
+    some('Найближчі 7 днів','Задачи',mine.filter(t=>t['Срок']>now&&t['Срок']<=week))+
+    some('Без терміну','Задачи',mine.filter(t=>!t['Срок']))+
+    some('Чекаю відповіді','Задачи',open.filter(t=>t['Чекаю']))+
+    some('Дедлайни проєктів','Проекты',list('Проекты').filter(p=>p['Дедлайн']&&p['Дедлайн']<=week&&p['Статус']!=='Завершено'))+grantsToday();
   }else if(tab==='Гранти')h=grantsView();
   else if(tab==='Мій рік')h=yearView();
   else if(tab==='Задачі')h=head(tab,'Задачи')+block('Активні','Задачи',open)+block('Виконані','Задачи',all.filter(t=>t['Статус']==='Выполнено').reverse());
@@ -201,7 +240,8 @@ function render(){
 }
 function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);render()}
 function toggle(id){const t=list('Задачи').find(t=>String(t.ID)===id),done=t['Статус']!=='Выполнено';
-  send({action:'save',sheet:'Задачи',id,item:{'Статус':done?'Выполнено':'Активно','Дата_выполнения':done?iso(new Date()):''}})}
+  const item={'Статус':done?'Выполнено':'Активно','Дата_выполнения':done?iso(new Date()):''};
+  Object.assign(t,item);render();if(done)party();send({action:'save',sheet:'Задачи',id,item})}
 function edit(s,id,preset={}){
   const x=list(s).find(r=>String(r.ID)===id)||{};
   const fields=F[s].map(([k,label,type])=>{
