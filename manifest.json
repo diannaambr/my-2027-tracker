@@ -1,17 +1,1 @@
-{
-  "name": "Мой 2027 год",
-  "short_name": "Мой 2027",
-  "description": "Личный уютный трекер результатов, книг, обучений, настроения и песен года",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#fdf8f3",
-  "theme_color": "#fdf8f3",
-  "icons": [
-    {
-      "src": "icon.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name": "Мій планер 2027", "short_name": "Планер", "start_url": "./", "display": "standalone", "background_color": "#eef2ea", "theme_color": "#1f4d40", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}

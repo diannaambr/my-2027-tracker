@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#8a1f4d">
+<meta name="theme-color" content="#1f4d40">
 <link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cpath%20d%3D%22M6%206l20%208-16%2016zM58%206l-20%208%2016%2016z%22%20fill%3D%22%23fff4e6%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2235%22%20r%3D%2226%22%20fill%3D%22%23c4521f%22/%3E%3Cg%20fill%3D%22%23fff4e6%22%3E%3Cellipse%20cx%3D%2220%22%20cy%3D%2226%22%20rx%3D%226%22%20ry%3D%224%22/%3E%3Cellipse%20cx%3D%2244%22%20cy%3D%2226%22%20rx%3D%226%22%20ry%3D%224%22/%3E%3Cellipse%20cx%3D%2217%22%20cy%3D%2243%22%20rx%3D%228%22%20ry%3D%227%22/%3E%3Cellipse%20cx%3D%2247%22%20cy%3D%2243%22%20rx%3D%228%22%20ry%3D%227%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2246%22%20rx%3D%2212%22%20ry%3D%2210%22/%3E%3C/g%3E%3Cg%20fill%3D%22%232b1a14%22%3E%3Ccircle%20cx%3D%2223%22%20cy%3D%2235%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2235%22%20r%3D%223.5%22/%3E%3Cellipse%20cx%3D%2232%22%20cy%3D%2242%22%20rx%3D%224.5%22%20ry%3D%223%22/%3E%3C/g%3E%3Cpath%20d%3D%22M26%2049q6%205%2012%200%22%20fill%3D%22none%22%20stroke%3D%22%232b1a14%22%20stroke-width%3D%222%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png">
 <title>Мій планер 2027</title>
 <style>
-:root{--bg:#fbeff2;--card:#fffafb;--ink:#3d1f2d;--muted:#86606f;--plum:#8a1f4d;--leaf:#e2ecd9;--rose:#fbd3dc;--line:#f2d6de}
+:root{--bg:#eef2ea;--card:#fdfefb;--ink:#1d2b27;--muted:#566a63;--plum:#1f4d40;--leaf:#dcebd3;--rose:#fbe0d2;--line:#d5ded0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
 h1,h2{font-family:Georgia,serif;margin:0}h1{font-size:26px}h2{font-size:19px;margin:22px 0 8px}
@@ -32,15 +33,15 @@ input,select,textarea{display:block;width:100%;font:inherit;padding:9px;border:1
 @media(min-width:800px){nav{top:0;right:auto;width:180px;flex-direction:column;padding:16px 10px}nav button{flex:none;text-align:left}body{padding-left:180px}}
 h1,h2{color:var(--plum)}
 .row{border-radius:18px}
-.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#8a1f4d,#c2577f);color:#fff;border-radius:24px;padding:20px;margin:12px 0}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;background:linear-gradient(135deg,#14362d,#2f6b52 65%,#c4521f);color:#fff;border-radius:24px;padding:20px;margin:12px 0}
 .hero h2{color:#fff;margin:0;font-style:italic;font-size:24px}
 .ring{width:84px;height:84px;flex:none;border-radius:50%;display:grid;place-items:center}
-.ring b{width:64px;height:64px;border-radius:50%;background:#8a1f4d;display:grid;place-items:center}
+.ring b{width:64px;height:64px;border-radius:50%;background:#14362d;display:grid;place-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px}
 .chips .on{background:var(--plum);color:#fff}
 .year{display:grid;grid-template-columns:22px repeat(12,1fr);gap:3px;max-width:430px;font-size:11px;text-align:center;align-items:center}
-.year button{aspect-ratio:1;border:0;border-radius:4px;padding:0;background:#f1e2e6}
+.year button{aspect-ratio:1;border:0;border-radius:4px;padding:0;background:#e1e7dc}
 .year button:disabled{opacity:.45}
 .year .now{outline:2px solid var(--plum)}
 dialog{max-height:90vh}.row small{white-space:pre-line}
@@ -48,6 +49,12 @@ details{margin-bottom:8px}summary{cursor:pointer;background:var(--card);border:1
 #fox{position:fixed;right:14px;bottom:80px;font-size:44px;background:none;border:0;z-index:5}
 #say{position:fixed;right:14px;bottom:145px;max-width:240px;background:var(--card);border:2px solid var(--plum);border-radius:18px;padding:12px;z-index:5}
 @media(min-width:800px){#fox{bottom:20px}#say{bottom:85px}}
+main.wide{max-width:1200px}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;align-items:start}
+.box{border-radius:20px;padding:0 10px 10px;border-top:6px solid}.box h2{margin-top:12px}
+.work{background:#dbe9ee;border-color:#2b6c85}.home{background:#ece5f2;border-color:#70528f}.loop{background:#f8e6d8;border-color:#c4521f}
+.p1{border-left:7px solid #6a9f6c}.p2{border-left:7px solid #e3a51a}.p3{border-left:7px solid #cf3b2b}
+.done{opacity:.55}.sub{display:flex;gap:8px;margin:6px 0 0;color:var(--ink)}.sub input{width:auto}
+#fox{padding:0;font-size:0}
 </style>
 </head>
 <body>
@@ -55,15 +62,16 @@ details{margin-bottom:8px}summary{cursor:pointer;background:var(--card);border:1
 <main id="app">Завантаження…</main>
 <dialog id="dlg"></dialog>
 <div id="say" role="status" hidden></div>
-<button id="fox" aria-label="Порада від лисички" onclick="fox()">🦊</button>
+<button id="fox" aria-label="Порада від червоної панди" onclick="fox()"><svg width="60" height="60" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M6 6l20 8-16 16zM58 6l-20 8 16 16z" fill="#fff4e6"/><circle cx="32" cy="35" r="26" fill="#c4521f"/><g fill="#fff4e6"><ellipse cx="20" cy="26" rx="6" ry="4"/><ellipse cx="44" cy="26" rx="6" ry="4"/><ellipse cx="17" cy="43" rx="8" ry="7"/><ellipse cx="47" cy="43" rx="8" ry="7"/><ellipse cx="32" cy="46" rx="12" ry="10"/></g><g fill="#2b1a14"><circle cx="23" cy="35" r="3.5"/><circle cx="41" cy="35" r="3.5"/><ellipse cx="32" cy="42" rx="4.5" ry="3"/></g><path d="M26 49q6 5 12 0" fill="none" stroke="#2b1a14" stroke-width="2"/></svg></button>
+<script src="config.js"></script>
 <script>
-const API='https://script.google.com/macros/s/AKfycbxv3qb6Hkay_2MISupt0j2irohRvQUhnDU9jUpEsNr0IIxEsXYryCa8RnZqYaHLEtXneQ/exec';
 const TABS=['Сьогодні','Задачі','Проєкти','Гранти','Нотатки','Календар','Мій рік','Особисте'];
-const STAGES=['Ідея','Готуємо','Подано','Схвалено','Відмова','Звітування','Завершено'];
+const STAGES=['Ідея','Готуємо','Подано','Схвалено','Виконується','Відмова','Звітування','Завершено'];
 // поле: [колонка, підпис, тип або варіанти]
 const F={
-'Задачи':[['Задача','Що зробити'],['Срок','Термін','date'],['Проєкт','Проєкт','project'],['Пріоритет','Пріоритет',['Звичайний','Високий']],['Чекаю','Чекаю відповіді від'],['Сфера','Сфера',['Работа','Личное']],['Статус','Статус',['Активно','Выполнено']]],
+'Задачи':[['Задача','Що зробити'],['Срок','Термін','date'],['Проєкт','Проєкт','project'],['Пріоритет','Пріоритет',['Звичайний','Середній','Високий']],['Опис','Опис або коментар','area'],['Підзадачі','Підзадачі (кожна з нового рядка)','area'],['Чекаю','Чекаю відповіді від'],['Сфера','Сфера',['Работа','Личное']],['Статус','Статус',['Активно','Выполнено']]],
 'Проекты':[['Название','Назва'],['Донор / Партнёр','Донор або партнер'],['Статус','Етап',STAGES],['Дедлайн','Найближчий дедлайн','date'],['Посилання','Посилання на папку чи документ','url'],['Комментарий','Коментар','area']],
+'Постійні':[['Назва','Що повторювати'],['Період','Як часто',['Щодня','Щотижня','Щомісяця']],['День','День: тиждень 1–7 (1 = пн), місяць 1–31','number']],
 'Заметки':[['Заголовок','Заголовок'],['Тег','Тег або проєкт'],['Текст','Текст','area'],['Ссылка_1','Посилання 1','url'],['Ссылка_2','Посилання 2','url']],
 'Книги':[['Название','Назва'],['Автор','Автор'],['Оценка','Оцінка'],['Заметка','Нотатка']],
 'Учёба':[['Название','Назва'],['Формат','Формат'],['Тема','Тема'],['Сертификат','Сертифікат']],
@@ -84,8 +92,9 @@ const list=s=>db[s]||[];
 const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 
 const MOOD=['#e5405e','#f6a08f','#fbe88a','#bfe3b4','#6fb98a'];
-const trackers=()=>[...new Set(['Настрій','Читання','Рух',...list('Трекери').map(x=>String(x['Трекер'])),tracker])];
-const levels=t=>t==='Настрій'?MOOD.map((c,i)=>[i+1,c,['Жахливо','Погано','Так собі','Добре','Чудово'][i]]):[[1,'#f7c6d9','Ні'],[2,'#d6447f','Так']];
+const trackers=()=>[...new Set(['Настрій','Самопочуття','Емоції','Погода','Навчання','Читання','Рух',...list('Трекери').map(x=>String(x['Трекер'])),tracker])];
+const scale=(c,n)=>c.map((x,i)=>[i+1,x,n[i]]);
+const levels=t=>t==='Настрій'?scale(MOOD,['Жахливо','Погано','Так собі','Добре','Чудово']):['Самопочуття','Емоції'].includes(t)?scale(MOOD,['1','2','3','4','5']):t==='Погода'?scale(['#4a5fc1','#7fb2e8','#c5e8ee','#cfe8a9','#f7c65c','#e8663d'],['−20…−10°','−10…0°','0…10°','10…20°','20…30°','30…40°']):[[1,'#cfdccb','Ні'],[2,'#2f7d5b','Так']];
 function entry(t,d){const m=t==='Настрій';return list(m?'Оценка_дня':'Трекери').filter(x=>x['Дата']===d&&(m||x['Трекер']===t)).pop()}
 const value=(t,d)=>+(entry(t,d)||{})[t==='Настрій'?'Оценка':'Рівень']||0;
 function mark(d,t=tracker){
@@ -97,7 +106,7 @@ function saveMark(d,ti,v){
   const t=trackers()[ti],m=t==='Настрій';party();
   send({action:'save',sheet:m?'Оценка_дня':'Трекери',id:(entry(t,d)||{}).ID,item:m?{'Дата':d,'Оценка':v}:{'Дата':d,'Трекер':t,'Рівень':v}});
 }
-function addTracker(){const n=(prompt('Назва трекера, наприклад «Вода»')||'').trim();if(n){tracker=n;render()}}
+function addTracker(){const n=(prompt('Назва трекера, наприклад «Вода»')||'').trim();if(n){tracker=n;render();send({action:'save',sheet:'Трекери',item:{'Дата':'','Трекер':n,'Рівень':''}})}}
 function yearView(){
   const y=new Date().getFullYear(),now=iso(new Date());
   let cells='<span></span>'+[...'СЛБКТЧЛСВЖЛГ'].map(m=>`<b>${m}</b>`).join('');
@@ -112,7 +121,7 @@ function yearView(){
 function hero(all,now){
   const due=all.filter(t=>t['Срок']===now||t['Дата_выполнения']===now),done=due.filter(t=>t['Статус']==='Выполнено').length;
   const p=due.length?Math.round(done/due.length*100):0,h=new Date().getHours();
-  return `<div class="hero"><div><h2>${h<12?'Доброго ранку':h<18?'Добрий день':'Добрий вечір'} 🌸</h2>${new Date().toLocaleDateString('uk',{weekday:'long',day:'numeric',month:'long'})}<br>Виконано ${done} з ${due.length} на сьогодні</div><div class="ring" style="background:conic-gradient(#ffd3e2 ${p}%,#ffffff33 0)"><b>${p}%</b></div></div>
+  return `<div class="hero"><div><h2>${h<12?'Доброго ранку':h<18?'Добрий день':'Добрий вечір'} 🎋</h2>${new Date().toLocaleDateString('uk',{weekday:'long',day:'numeric',month:'long'})}<br>Виконано ${done} з ${due.length} на сьогодні</div><div class="ring" style="background:conic-gradient(#ffb27d ${p}%,#ffffff33 0)"><b>${p}%</b></div></div>
   <div class="chips">${trackers().map((t,i)=>`<button class="${value(t,now)>(t==='Настрій'?0:1)?'on':''}" onclick="mark('${now}',trackers()[${i}])">${esc(t)}</button>`).join('')}</div>`;
 }
 const mkey=s=>String(s).toLowerCase().replace(/[^а-яіїє0-9]/g,'').replace(/^(.{4}).*?(\d{4})$/,'$1$2');
@@ -143,6 +152,25 @@ function editPlan(k){
     send({action:'plan',row:r?r.row:0,grant:r?r.grant:d.get('grant').trim(),oldName:r?r.name:'',name:r&&name===clean(r.name)?undefined:name,months})};
   $('dlg').showModal();
 }
+const subs=t=>String(t['Підзадачі']||'').split('\n').map(l=>l.trim()).filter(Boolean);
+function subToggle(id,i){const t=list('Задачи').find(t=>String(t.ID)===id),a=subs(t);
+  a[i]=a[i][0]==='✓'?a[i].replace(/^✓ /,''):'✓ '+a[i];t['Підзадачі']=a.join('\n');render();
+  send({action:'save',sheet:'Задачи',id,item:{'Підзадачі':t['Підзадачі']}})}
+const column=(title,cls,a)=>`<section class="box ${cls}"><h2>${title} (${a.length})</h2>${a.map(t=>row('Задачи',t)).join('')||'<p>Вільно.</p>'}</section>`;
+// остання планова дата повторення
+function due(r){
+  const d=new Date(),n=+r['День']||1;
+  if(r['Період']==='Щотижня')d.setDate(d.getDate()-(d.getDay()+7-n%7)%7);
+  if(r['Період']==='Щомісяця'){const at=m=>new Date(d.getFullYear(),m,Math.min(n,new Date(d.getFullYear(),m+1,0).getDate()));
+    const x=at(d.getMonth());return iso(x>d?at(d.getMonth()-1):x)}
+  return iso(d);
+}
+function routines(){
+  return `<section class="box loop"><h2>Постійні</h2>${list('Постійні').map(r=>{const done=r['Востаннє']>=due(r);
+    return `<div class="row ${done?'done':''}"><button class="check" aria-label="Виконано" onclick="tick('${esc(r.ID)}')">${done?'✓':''}</button><div onclick="edit('Постійні','${esc(r.ID)}')">${esc(r['Назва'])}<small>${esc(r['Період'])}</small></div></div>`}).join('')}<button class="btn" onclick="edit('Постійні')">Додати постійну</button></section>`;
+}
+function tick(id){const r=list('Постійні').find(r=>String(r.ID)===id),v=r['Востаннє']>=due(r)?'':iso(new Date());
+  r['Востаннє']=v;render();if(v)party();send({action:'save',sheet:'Постійні',id,item:{'Востаннє':v}})}
 const some=(t,s,a)=>a.length?block(t,s,a):'';
 function grantsToday(){
   const m=curMonth(),rows=m<0?[]:plan.rows.filter(r=>active(r,m).length);
@@ -159,11 +187,11 @@ function streak(){
 }
 function garden(){
   const from=iso(new Date(Date.now()-6*864e5)),n=list('Задачи').filter(t=>t['Статус']==='Выполнено'&&t['Дата_выполнения']>=from).length;
-  return `<p>🔥 Днів поспіль: <b>${streak()}</b><br>Квітник за тиждень: ${n?'🌷'.repeat(Math.min(n,30)):'🌱 чекає на першу виконану справу'}</p>`;
+  return `<p>🔥 Днів поспіль: <b>${streak()}</b><br>Бамбуковий гай за тиждень: ${n?'🌿'.repeat(Math.min(n,30)):'🌱 чекає на першу виконану справу'}</p>`;
 }
 function party(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  for(let i=0;i<28;i++){const e=document.createElement('span');e.textContent=['🌸','✨','💗','🌷'][i%4];
+  for(let i=0;i<28;i++){const e=document.createElement('span');e.textContent=['🍃','✨','🎋','🍂'][i%4];
     e.style.cssText=`position:fixed;left:${Math.random()*100}vw;top:-30px;font-size:${16+Math.random()*18}px;pointer-events:none;z-index:9`;
     document.body.append(e);
     e.animate([{transform:'none'},{transform:`translateY(105vh) rotate(${Math.random()*720}deg)`}],{duration:1500+Math.random()*1500}).onfinish=()=>e.remove()}
@@ -172,7 +200,7 @@ function fox(){
   const now=iso(new Date()),open=list('Задачи').filter(t=>t['Статус']!=='Выполнено'),late=open.filter(t=>t['Срок']&&t['Срок']<now).length;
   const say=[late?`Прострочених задач: ${late}. Почнімо з однієї?`:'Прострочених задач немає. Гарна робота!',
     open.length?`Маленький крок на зараз: «${sorted(open)[0]['Задача']}»`:'Активних задач немає. Можна й відпочити.',
-    'Випий води й розправ плечі 💧','Як настрій? Познач його квадратиком 🌸'];
+    'Випий води й розправ плечі 💧','Як настрій? Познач його квадратиком 🎋'];
   $('say').textContent=say[Math.floor(Math.random()*say.length)];
   $('say').hidden=false;clearTimeout(fox.t);fox.t=setTimeout(()=>$('say').hidden=true,5000);
   $('fox').animate([{transform:'none'},{transform:'translateY(-18px) rotate(-10deg)'},{transform:'none'}],500);
@@ -200,8 +228,10 @@ function row(s,x){
   const links=['Ссылка_1','Ссылка_2','Посилання'].map(k=>x[k]).filter(u=>/^https?:\/\//i.test(u))
     .map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener">Відкрити</a>`).join(' ');
   const cls=task&&!done?(x['Срок']&&x['Срок']<iso(new Date())?'late':x['Чекаю']?'wait':''):'';
-  return `<div class="row ${cls}">${task?`<button class="check" aria-label="Змінити статус" onclick="toggle('${esc(x.ID)}')">${done?'✓':''}</button>`:''}
-  <div onclick="edit('${s}','${esc(x.ID)}')">${esc(title)}<small>${info.filter(Boolean).map(esc).join(', ')}</small></div>${links}</div>`;
+  const pr=task?{'Високий':'p3','Середній':'p2'}[x['Пріоритет']]||'p1':'';
+  const extra=task?(x['Опис']?`<small>${esc(x['Опис'])}</small>`:'')+subs(x).map((l,i)=>`<label class="sub" onclick="event.stopPropagation()"><input type="checkbox" ${l[0]==='✓'?'checked':''} onchange="subToggle('${esc(x.ID)}',${i})"> ${esc(l.replace(/^✓ /,''))}</label>`).join(''):'';
+  return `<div class="row ${cls} ${pr}">${task?`<button class="check" aria-label="Змінити статус" onclick="toggle('${esc(x.ID)}')">${done?'✓':''}</button>`:''}
+  <div onclick="edit('${s}','${esc(x.ID)}')">${esc(title)}<small>${info.filter(Boolean).map(esc).join(', ')}</small>${extra}</div>${links}</div>`;
 }
 const block=(title,s,items)=>`<h2>${title}</h2>`+(items.map(x=>row(s,x)).join('')||'<p>Поки порожньо.</p>');
 const sorted=a=>a.sort((a,b)=>(b['Пріоритет']==='Високий')-(a['Пріоритет']==='Високий')||String(a['Срок']||'9').localeCompare(String(b['Срок']||'9')));
@@ -211,18 +241,13 @@ function render(){
   const now=iso(new Date()),week=iso(new Date(Date.now()+7*864e5));
   let h='';
   if(tab==='Сьогодні'){
-    const mine=open.filter(t=>!t['Чекаю']);
     h=head('Сьогодні','Задачи')+hero(all,now)+garden()+
-    some('Прострочене','Задачи',mine.filter(t=>t['Срок']&&t['Срок']<now))+
-    some('На сьогодні','Задачи',mine.filter(t=>t['Срок']===now))+
+    `<div class="cols">${column('Робочі','work',open.filter(t=>t['Сфера']!=='Личное'))}${column('Особисті','home',open.filter(t=>t['Сфера']==='Личное'))}${routines()}</div>`+
     (events.some(e=>e.date===now)?'<h2>Події календаря</h2>'+events.filter(e=>e.date===now).map(e=>`<div class="row">${esc(e.title)}</div>`).join(''):'')+
-    some('Найближчі 7 днів','Задачи',mine.filter(t=>t['Срок']>now&&t['Срок']<=week))+
-    some('Без терміну','Задачи',mine.filter(t=>!t['Срок']))+
-    some('Чекаю відповіді','Задачи',open.filter(t=>t['Чекаю']))+
     some('Дедлайни проєктів','Проекты',list('Проекты').filter(p=>p['Дедлайн']&&p['Дедлайн']<=week&&p['Статус']!=='Завершено'))+grantsToday();
   }else if(tab==='Гранти')h=grantsView();
   else if(tab==='Мій рік')h=yearView();
-  else if(tab==='Задачі')h=head(tab,'Задачи')+block('Активні','Задачи',open)+block('Виконані','Задачи',all.filter(t=>t['Статус']==='Выполнено').reverse());
+  else if(tab==='Задачі')h=head(tab,'Задачи')+`<div class="cols">${column('Робочі','work',open.filter(t=>t['Сфера']!=='Личное'))}${column('Особисті','home',open.filter(t=>t['Сфера']==='Личное'))}${routines()}</div>`+block('Виконані','Задачи',all.filter(t=>t['Статус']==='Выполнено').reverse());
   else if(tab==='Проєкти')h=head(tab,'Проекты')+[...new Set([...STAGES,...list('Проекты').map(p=>p['Статус'])])].map(s=>{const a=list('Проекты').filter(p=>p['Статус']===s);return a.length?block(esc(s||'Без етапу'),'Проекты',a):''}).join('');
   else if(tab==='Нотатки')h=head(tab,'Заметки')+'<br>'+list('Заметки').slice().reverse().map(x=>row('Заметки',x)).join('');
   else if(tab==='Особисте')h=head(tab,other)+`<label><select onchange="other=this.value;render()">${Object.keys(NAMES).map(k=>`<option value="${k}" ${k===other?'selected':''}>${NAMES[k]}</option>`).join('')}</select></label>`+list(other).slice().reverse().map(x=>row(other,x)).join('');
@@ -237,6 +262,7 @@ function render(){
     block('Задачі','Задачи',all.filter(t=>t['Срок']===picked));
   }
   $('app').innerHTML=h;
+  $('app').className=['Сьогодні','Задачі'].includes(tab)?'wide':'';
 }
 function move(n){month=new Date(month.getFullYear(),month.getMonth()+n,1);render()}
 function toggle(id){const t=list('Задачи').find(t=>String(t.ID)===id),done=t['Статус']!=='Выполнено';
